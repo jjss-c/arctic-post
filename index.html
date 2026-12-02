@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北極郵局：使命必達</title>
+<meta name="description" content="寫信給聖誕老人，通過北極海關的乖寶寶審核，紙飛機飛越世界地圖，最後由肌肉快遞員把願望扛到你面前。2026 年末聖誕限定網頁小遊戲。">
+<meta name="theme-color" content="#0b2130">
+<link rel="canonical" href="https://jjss-c.github.io/arctic-post/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="北極郵局：使命必達">
+<meta property="og:title" content="北極郵局：使命必達｜寫信給聖誕老人">
+<meta property="og:description" content="寫下願望、通過乖寶寶審核，讓肌肉快遞員把願望扛到你面前。2026 年末聖誕限定。">
+<meta property="og:url" content="https://jjss-c.github.io/arctic-post/">
+<meta property="og:image" content="https://jjss-c.github.io/arctic-post/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="北極郵局：使命必達，肌肉麋鹿扛著願望看板">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="北極郵局：使命必達｜寫信給聖誕老人">
+<meta name="twitter:description" content="寫下願望、通過乖寶寶審核，讓肌肉快遞員把願望扛到你面前。">
+<meta name="twitter:image" content="https://jjss-c.github.io/arctic-post/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2130'/%3E%3Crect x='10' y='18' width='44' height='30' rx='4' fill='%23fffaf0'/%3E%3Cpath d='M10 20l22 16 22-16' fill='none' stroke='%23d93a35' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, silly, cosy, a holiday doodle to send to friends
+   IDEA: a letter to Santa that travels as a paper plane
+   PICTURE: five little scenes: letter, good-kid check, world-map flight, Santa's reply, buff courier delivery
+   COLOUR and TYPE: snowy-night teal, snow white, Christmas red, a touch of gold; Chiron GoRound TC
+   LAYOUT: one stage box, small title above, result postcard below */
+:root{color-scheme:dark;--bg:#0b2130;--bg2:#17465a;--ink:#fdf8ef;--red:#d93a35;--red2:#a92521;--gold:#ffcf5a;--paper:#fffaf0;--brown:#6b4a33}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:16px/1.55 "Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{max-width:1000px;margin:0 auto;padding:22px max(4vw,14px) 14px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:900;text-wrap:balance}
+.sub{margin:6px 0 0;opacity:.82}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.steps{display:flex;gap:5px;list-style:none;padding:0;margin:0;font-size:13px;flex-wrap:wrap}
+.steps li{padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.08);opacity:.6;transition:.3s}
+.steps li.on{background:var(--red);opacity:1}
+.wrap{padding:0 max(3vw,10px)}
+.stage{position:relative;max-width:1000px;margin:0 auto;height:clamp(540px,76vh,700px);border-radius:28px;overflow:hidden;background:#15435a;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 6px rgba(255,255,255,.06)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.scene.on{opacity:1;visibility:visible}
+.scene:not(.on){pointer-events:none}
+.btn{font-weight:700;font-size:17px;border:0;border-radius:99px;padding:12px 22px;min-height:48px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--red2);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.btn.ghost{background:rgba(255,255,255,.12);box-shadow:none;color:var(--ink)}
+.btn.sm{font-size:14px;padding:8px 14px;min-height:44px}
+/* paper cards */
+.paperbg{display:flex;overflow-y:auto;padding:16px;background:radial-gradient(80% 60% at 50% 100%,#24607a,transparent),#15435a}
+.card{margin:auto;width:min(560px,100%);background:var(--paper);color:#3a2a20;border-radius:8px;padding:22px 22px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-1deg);position:relative}
+.card h2{font-size:22px;margin:0 0 6px;line-height:1.3}
+#qcard .qq,#qcard .qnum{padding-right:84px}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:16px;align-items:start}
+.lside{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stamp{width:116px;transform:rotate(4deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.from{font-size:13px;color:#8a6a52;margin-top:6px}
+@media(max-width:600px){.lhead{grid-template-columns:minmax(0,1fr) 118px;gap:10px}.stamp{width:96px}}
+textarea{width:100%;font:inherit;font-size:19px;height:102px;border:0;resize:none;color:#2a1c14;line-height:34px;background:repeating-linear-gradient(transparent 0 33px,#e7dcc6 33px 34px);padding:0 2px}
+textarea:focus{outline:2px dashed #e2a49a;outline-offset:4px}
+.hint{font-size:13px;color:#8a6a52;margin:2px 0 6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chip{font-size:14px;border:1.5px solid #e2c9a6;background:#fff;border-radius:99px;padding:8px 12px;min-height:40px;cursor:pointer;color:var(--brown)}
+.chip:hover{background:#fff1dc}
+.chip.more{background:var(--red);border-color:var(--red);color:#fff}
+.names{margin:8px 0 0}.names .chip{font-size:13px;min-height:36px;padding:6px 11px;border-style:dashed}
+.names .chip.more{border-style:solid}
+.fromhint{margin:2px 0 0;font-size:12px;line-height:1.4;color:#8a6a52;text-align:center}
+.chip.egg::after{content:'✦';margin-left:5px;color:#e6a817;font-size:12px}
+.lside select{width:100%;font:inherit;font-size:16px;color:#3a2a20;background:#fff;border:1.5px solid #e2c9a6;border-radius:99px;padding:8px 24px 8px 10px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8a6a52 50%),linear-gradient(135deg,#8a6a52 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:clip;min-height:44px;cursor:pointer}
+.chip.draw{border-style:dashed;background:transparent}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.doodle{margin:4px 0 12px}
+#cv{display:block;width:100%;aspect-ratio:22/9;background:#fff;border:2px dashed #e2c9a6;border-radius:12px;touch-action:none;cursor:crosshair}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #e2c9a6;cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px #3a2a20}
+.tools2{margin-top:8px;gap:8px}
+.sign{flex:1 1 150px;display:flex;align-items:center;gap:6px;color:#8a6a52;font-size:15px}
+.sign input{flex:1;font:inherit;font-size:16px;border:0;border-bottom:1.5px solid #e2c9a6;background:transparent;padding:8px 2px;color:#2a1c14;min-height:44px}
+.card.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-1deg)}75%{transform:translateX(8px) rotate(-1deg)}}
+.card.fold{animation:fold .85s ease-in forwards}
+@keyframes fold{35%{transform:scale(.55) rotate(-10deg);border-radius:30px}100%{transform:translate(35vw,-40vh) scale(.04) rotate(40deg);opacity:0}}
+/* quiz */
+.qtag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#2f6b52;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.qnum{font-size:13px;color:#8a6a52;margin:0 0 4px}
+.qq{font-size:clamp(20px,3vw,24px);font-weight:900;margin:0 0 14px;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font-size:17px;border:2px solid #e2c9a6;background:#fff;border-radius:14px;padding:12px 16px;min-height:52px;cursor:pointer;color:#3a2a20}
+.opt:hover{background:#fff1dc;border-color:#d9a974}
+.hp{position:relative;height:22px;border-radius:99px;background:#efe3cf;margin:2px 0 12px;overflow:hidden}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#ffcf5a,#2f8a5f);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hp.down i{background:linear-gradient(90deg,#ff9a6b,#d93a35)}
+.hp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#3a2a20}
+.opt.picked{border-color:#3a2a20;background:#fff1dc}
+.opt:disabled{cursor:default}
+.quip{min-height:1.5em;margin:12px 0 0;font-weight:700;color:#6b4a33;text-align:center}
+.dmg{position:absolute;z-index:5;font-weight:900;font-size:30px;pointer-events:none;text-shadow:0 2px 0 #fff,0 0 8px #fff;animation:dmg 1.2s ease-out forwards}
+.dmg.minus{color:#d93a35}.dmg.plus{color:#2f8a5f}
+@keyframes dmg{0%{transform:translateY(6px) scale(.5);opacity:0}18%{transform:translateY(-8px) scale(1.35);opacity:1}35%{transform:translateY(-12px) scale(1)}100%{transform:translateY(-48px);opacity:0}}
+#qcard.hit{animation:hit .35s}
+@keyframes hit{20%{transform:translateX(-7px) rotate(-1deg)}60%{transform:translateX(6px) rotate(-1deg)}}
+.ttl{font-size:18px;font-weight:900;color:#2f6b52;margin:0 0 6px}
+.score{font-size:clamp(56px,10vw,84px);font-weight:900;line-height:1;color:var(--red);margin:4px 0}
+.meter{height:16px;border-radius:99px;background:#efe3cf;overflow:hidden;margin:10px 0 12px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf5a,#d93a35);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.verdict{font-size:18px;margin:0 0 16px}
+.ok{position:absolute;right:16px;top:12px;width:86px;opacity:0;transform:scale(2) rotate(-20deg)}
+.ok.on{animation:stampin .4s .5s forwards}
+@keyframes stampin{to{opacity:.9;transform:scale(1) rotate(-14deg)}}
+/* map */
+.s-map svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.5);padding:10px 22px;border-radius:20px;font-size:clamp(22px,3.4vw,32px);font-weight:700;line-height:1.3;width:max-content;max-width:92%;text-align:center}
+.mk{filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.55))}
+.city{animation:tw 1.6s ease-in-out infinite alternate}
+.aur{animation:aur 4s ease-in-out infinite alternate}
+@keyframes aur{from{opacity:.25}to{opacity:.7}}
+.elf{transform-box:fill-box;transform-origin:50% 100%;animation:jump .45s ease-in-out infinite alternate}
+.elf:nth-child(2){animation-delay:.15s}.elf:nth-child(3){animation-delay:.3s}
+@keyframes jump{to{transform:translateY(-7px)}}
+.wave{transform-box:fill-box;transform-origin:0 100%;animation:wave .3s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-30deg)}to{transform:rotate(25deg)}}
+/* santa */
+.s-santa{display:flex;align-items:center;justify-content:center;gap:28px;padding:56px 24px 24px;overflow-y:auto;background:radial-gradient(70% 70% at 50% 60%,#7a3527,#3a1712 75%)}
+.lights{position:absolute;top:0;left:0;width:100%;height:46px}
+.lights circle{animation:tw 1.4s infinite alternate}
+.lights circle:nth-child(3n){animation-delay:.5s}.lights circle:nth-child(3n+1){animation-delay:.9s}
+@keyframes tw{to{opacity:.35}}
+.santa{width:clamp(170px,30vw,290px);flex:none}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-6px) rotate(1deg)}}
+.talk{max-width:440px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.bubble{background:#fff;color:#2a1c14;border-radius:22px;padding:16px 20px;font-size:clamp(17px,2.2vw,20px);position:relative;min-height:96px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3);margin:0}
+.bubble::before{content:"";position:absolute;left:-12px;top:34px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.who{display:block;font-size:13px;color:var(--red);font-weight:700;margin-bottom:2px}
+#go{visibility:hidden}
+#go.show{visibility:inherit;animation:pop .35s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:640px){.s-santa{flex-direction:column;justify-content:flex-start;gap:8px;padding:48px 16px 16px}.s-santa .santa{width:clamp(110px,32vw,150px)}.s-santa .bubble{font-size:16px;padding:14px 16px;min-height:0}.s-santa .talk{gap:10px}.bubble::before{left:50%;top:-12px;border:12px solid transparent;border-bottom-color:#fff;border-top:0;transform:translateX(-50%)}.talk{align-items:center}}
+/* run */
+.s-run>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+#deerWrap{position:absolute;left:50%;bottom:50%;height:78%;aspect-ratio:300/380;transform-origin:50% 100%;transform:translateX(-50%) scale(.07)}
+#deerWrap svg{width:100%;height:100%;overflow:visible}
+.dbody,.legL,.legR{transform-box:fill-box}
+.dbody{transform-origin:50% 100%}
+.legL,.legR{transform-origin:50% 0}
+#deer.running .dbody{animation:hop .3s ease-in-out infinite alternate}
+#deer.running .legL{animation:leg .3s ease-in-out infinite alternate}
+#deer.running .legR{animation:leg .3s ease-in-out infinite alternate-reverse}
+@keyframes hop{to{transform:translateY(-12px)}}
+@keyframes leg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+#deer.flex .dbody{animation:flex .45s ease-in-out 4 alternate}
+@keyframes flex{to{transform:scale(1.06)}}
+.spark{opacity:0}
+#deer.flex .spark{animation:spark 1.2s ease-out forwards}
+@keyframes spark{30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.topbar{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;pointer-events:none}
+.say{text-align:center;font-weight:900;font-size:clamp(18px,3vw,26px);text-shadow:0 2px 0 rgba(0,0,0,.35);line-height:1.3;margin:0}
+.ticker{margin:0;background:rgba(0,0,0,.55);padding:8px 18px;border-radius:16px;font-size:clamp(17px,2.6vw,22px);font-weight:700;text-align:center;z-index:2}
+.smoke circle{animation:smoke 3s ease-out infinite;opacity:.0}
+.smoke circle:nth-child(2){animation-delay:1s}.smoke circle:nth-child(3){animation-delay:2s}
+@keyframes smoke{0%{opacity:0;transform:translateY(10px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-30px)}}
+.twinkle circle{animation:tw 1s ease-in-out infinite alternate}.twinkle circle:nth-child(2n){animation-delay:.5s}
+.cheer{transform-box:fill-box;transform-origin:50% 100%;animation:jump .4s ease-in-out infinite alternate}
+.hug{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:4;font-weight:900;font-size:clamp(18px,3vw,22px);border:0;border-radius:99px;padding:14px 30px;min-height:56px;background:#ff8fb3;color:#fff;box-shadow:0 5px 0 #d95b86;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.hug.ready{background:#ffcf5a;color:#6b3a1e;box-shadow:0 5px 0 #c99a2e,0 0 0 8px rgba(255,207,90,.35);animation:hugpulse .5s ease-in-out infinite alternate;text-shadow:none}
+@keyframes hugpulse{to{transform:translateX(-50%) scale(1.08)}}
+.hug.miss{background:#9aa6b2;box-shadow:0 5px 0 #6f7d8c}
+.hug.done{background:#d93a35;box-shadow:0 5px 0 #a92521;animation:none}
+.pop{position:absolute;bottom:42%;pointer-events:none;opacity:0;animation:pop2 2.2s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes pop2{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}55%{transform:translate(calc(var(--dx)*.7),var(--up)) scale(1) rotate(20deg)}100%{opacity:0;transform:translate(var(--dx),calc(var(--up) + 260px)) scale(.9) rotate(-20deg)}}
+/* result */
+.result{max-width:1000px;margin:18px auto 0;background:var(--paper);color:#3a2a20;border-radius:20px;padding:22px clamp(18px,4vw,34px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.result h2{margin:0 0 8px;font-size:28px;line-height:1.1;color:var(--red)}
+.result p{margin:6px 0;font-size:17px;max-width:68ch}
+.result .row{margin-top:14px}
+.result .btn.ghost{background:#f1e5d2;color:#3a2a20}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(5,15,22,.96);display:flex;padding:16px;overflow-y:auto}
+.mbox{margin:auto;width:min(420px,100%);text-align:center}
+.mbox img{display:block;width:100%;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#17465a;min-height:200px}
+.mbox p{margin:12px 0}
+.mnote{font-size:14px;opacity:.8}
+.modal.full{background:#0b2130;padding:0}
+.modal.full .mbox{width:auto;height:100%;display:flex;align-items:center;justify-content:center}
+.modal.full .mbox>*:not(img){display:none}
+.modal.full img{width:auto;max-width:100vw;max-height:100vh;max-height:100dvh;border-radius:0;box-shadow:none}
+.foot{max-width:1000px;margin:0 auto;padding:18px max(4vw,14px) 34px;font-size:13px;opacity:.65;text-align:center}
+.foot a{color:inherit;text-underline-offset:3px}
+.sig{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.sig img{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:#fff;color:#2a1c14;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),108vh)}}
+@media(max-width:600px){.top{padding-top:16px}.stage{border-radius:20px}.ok{width:70px}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.bob,.lights circle,.city,.aur,.elf,.wave,.smoke circle,.twinkle circle,.cheer{animation:none}.smoke circle{opacity:.6}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>北極郵局：使命必達</h1>
+    <p class="sub">寫下願望，經海關審核後由肌肉快遞送達。2026 年末聖誕限定。</p>
+  </div>
+  <div class="tools">
+    <ol class="steps" id="steps"><li class="on">寫信</li><li>審核</li><li>寄送</li><li>回信</li><li>送達</li></ol>
+    <button class="btn ghost sm" id="snd" aria-pressed="true">音效：開</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="stage" id="stage">
+
+  <!-- 1 letter -->
+  <section class="scene paperbg on" id="sLetter" aria-label="寫信">
+    <form class="card" id="card">
+      <div class="lhead">
+        <div class="lmain">
+          <h2>親愛的聖誕老人：</h2>
+          <label class="hint" for="wish">我今年想要的是……（最多 40 字，標 ✦ 的有隱藏劇情）</label>
+          <textarea id="wish" maxlength="40" placeholder="例如：我要錢錢"></textarea>
+        </div>
+        <div class="lside">
+          <svg class="stamp" id="stampSvg" viewBox="0 0 60 72" aria-hidden="true"></svg>
+          <label class="from" for="from">寄出地</label>
+          <select id="from"></select>
+          <p class="fromhint">從哪裡寄都可以，每個地方都有不同的小劇情</p>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <button type="button" class="chip draw" id="drawT" aria-expanded="false">＋ 加一張塗鴉（會被扛在看板上）</button>
+      <div class="doodle" id="doodle" hidden>
+        <canvas id="cv" width="660" height="270" aria-label="塗鴉畫布"></canvas>
+        <div class="row tools2" id="sws">
+          <button type="button" class="sw on" data-c="#2a1c14" style="background:#2a1c14" aria-label="黑色"></button>
+          <button type="button" class="sw" data-c="#d93a35" style="background:#d93a35" aria-label="紅色"></button>
+          <button type="button" class="sw" data-c="#2f8a5f" style="background:#2f8a5f" aria-label="綠色"></button>
+          <button type="button" class="sw" data-c="#e6a817" style="background:#e6a817" aria-label="金色"></button>
+          <button type="button" class="sw" data-c="#3b7dd8" style="background:#3b7dd8" aria-label="藍色"></button>
+          <button type="button" class="chip" id="clr">清除</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="sign">署名 <input id="name" maxlength="12" placeholder="乖小孩一枚" autocomplete="nickname"></label>
+        <button class="btn" type="submit" id="send">寫好了，送審</button>
+      </div>
+      <div class="chips names" id="names"></div>
+    </form>
+  </section>
+
+  <!-- 2 quiz -->
+  <section class="scene paperbg" id="sQuiz" aria-label="乖寶寶審核">
+    <div class="card" id="qcard">
+      <span class="qtag">北極海關｜乖寶寶審核</span>
+      <div id="qBody"></div>
+      <svg class="ok" id="okStamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#d93a35" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="none" stroke="#d93a35" stroke-width="2"/><text x="50" y="47" text-anchor="middle" font-size="17" font-weight="900" fill="#d93a35">北極海關</text><text id="okWord" x="50" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#d93a35">已審核</text></svg>
+    </div>
+  </section>
+
+  <!-- 3 map -->
+  <section class="scene s-map" id="sMap" aria-label="寄送">
+    <svg id="mapSvg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="aurG" x1="0" x2="1"><stop offset="0" stop-color="#7dffb0" stop-opacity="0"/><stop offset=".3" stop-color="#7dffb0"/><stop offset=".65" stop-color="#7fd1ff"/><stop offset="1" stop-color="#c58bff" stop-opacity="0"/></linearGradient>
+        <filter id="blur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <rect width="1000" height="500" fill="#15435a"/>
+      <g id="stars" fill="#fff"></g>
+      <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+        <path d="M100 0V500M200 0V500M300 0V500M400 0V500M500 0V500M600 0V500M700 0V500M800 0V500M900 0V500M0 100H1000M0 200H1000M0 300H1000M0 400H1000"/>
+      </g>
+      <g class="aur" filter="url(#blur)"><path d="M360 36Q500 4 640 30T960 22L960 54Q800 64 640 60T360 72Z" fill="url(#aurG)"/></g>
+      <g fill="#eef3f2" opacity=".93">
+        <path d="M60 75L140 55L250 50L330 42L360 70L330 95L300 110L290 130L270 150L245 170L232 196L215 205L200 190L175 175L150 150L130 115L95 95Z"/>
+        <path d="M340 30L420 20L412 60L372 76Z"/>
+        <path d="M205 192L232 205L262 222L254 230L228 214Z"/>
+        <path d="M262 226L312 240L356 265L346 300L322 340L302 380L290 410L280 400L284 340L266 300L255 260Z"/>
+        <path d="M480 110L490 80L520 60L560 44L600 50L612 80L582 100L556 110L522 120L500 125Z"/>
+        <path d="M455 70L470 62L474 84L460 90Z"/>
+        <path d="M470 140L520 130L560 135L590 160L602 185L590 220L575 270L555 320L540 330L525 300L515 250L495 220L470 200L460 170Z"/>
+        <path d="M600 50L700 35L820 40L940 55L990 75L960 100L920 110L880 120L860 150L842 172L812 190L792 210L772 186L742 172L722 196L702 190L690 160L650 150L612 140L590 120L612 80Z"/>
+        <path d="M884 118L898 108L904 134L888 146Z"/>
+        <path d="M800 220L850 225L880 240L860 252L810 242Z"/>
+        <path d="M820 290L870 270L920 285L936 320L910 350L860 345L825 330Z"/>
+        <path d="M960 350L970 345L976 365L964 372Z"/>
+        <path d="M620 286L632 280L640 298L632 328L620 322Z"/>
+        <path d="M526 106L540 110L550 126L558 132L552 137L540 126L530 118Z"/>
+        <path d="M556 124L568 126L572 140L562 143L558 134Z"/>
+        <path d="M428 56L448 52L454 64L436 70Z"/>
+        <path d="M0 486H1000V500H0Z"/>
+        <ellipse cx="836" cy="184" rx="4" ry="7"/>
+      </g>
+      <g id="cities" fill="#ffc83d"></g>
+      <g id="marks"></g>
+      <path id="route" d="M836 182 Q720 -30 575 62" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 7"/>
+      <path id="trail" d="M836 182 Q720 -30 575 62" fill="none" stroke="#d93a35" stroke-width="3.5" stroke-linecap="round"/>
+      <g id="origin" transform="translate(836 184)">
+        <circle r="13" fill="none" stroke="#ffcf5a" stroke-width="2"><animate attributeName="r" values="6;16;6" dur="1.8s" repeatCount="indefinite"/></circle>
+        <text y="34" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">你在這裡</text>
+      </g>
+      <g transform="translate(575 62)">
+        <circle r="18" fill="#ffcf5a" opacity=".25" id="glow"/>
+        <rect x="-10" y="-4" width="20" height="14" fill="#fffaf0"/>
+        <path d="M-14 -3L0 -15L14 -3Z" fill="#d93a35"/>
+        <rect x="-3" y="3" width="6" height="7" fill="#6b4a33"/>
+        <text y="32" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">聖誕老人村</text>
+        <g id="elves" display="none">
+          <g class="elf" transform="translate(-30 6)"><rect x="-5" y="5" width="10" height="9" rx="3" fill="#2f6b52"/><circle r="6" fill="#f7cfae"/><path d="M-6 -3L0 -16L7 -3Z" fill="#2f6b52"/><circle cy="-16" r="2.2" fill="#fff"/></g>
+          <g class="elf" transform="translate(28 6)"><rect x="-5" y="5" width="10" height="9" rx="3" fill="#d93a35"/><circle r="6" fill="#f7cfae"/><path d="M-6 -3L0 -16L7 -3Z" fill="#d93a35"/><circle cy="-16" r="2.2" fill="#fff"/></g>
+          <g class="elf" transform="translate(44 8)"><rect x="-4" y="4" width="8" height="7" rx="3" fill="#2f6b52"/><circle r="5" fill="#f7cfae"/><path d="M-5 -2L0 -13L6 -2Z" fill="#2f6b52"/><circle cy="-13" r="2" fill="#fff"/></g>
+        </g>
+      </g>
+      <g id="fx"></g>
+      <g id="plane" transform="translate(836 182)">
+        <path d="M-14 -9L18 0L-14 9L-7 0Z" fill="#fff"/>
+        <path d="M-7 0L18 0L-3 5Z" fill="#cfd8d6"/>
+      </g>
+      <g id="pb" display="none"><rect rx="10" height="30" fill="#fff"/><text font-size="15" font-weight="700" fill="#2a1c14" text-anchor="middle"></text></g>
+    </svg>
+    <p class="cap" id="cap">紙飛機起飛！</p>
+  </section>
+
+  <!-- 4 santa -->
+  <section class="scene s-santa" id="sSanta" aria-label="聖誕老人回信">
+    <svg class="lights" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8 Q125 40 250 8 T500 8 T750 8 T1000 8" fill="none" stroke="#2a4a3a" stroke-width="3"/>
+    </svg>
+    <svg class="santa bob" viewBox="0 0 220 240" aria-label="圓滾滾的聖誕老人正在讀信">
+      <ellipse cx="110" cy="234" rx="80" ry="7" fill="rgba(0,0,0,.3)"/>
+      <path d="M36 232Q28 150 110 140Q192 150 184 232Z" fill="#d93a35"/>
+      <path d="M36 232Q40 186 70 160" stroke="#a92521" stroke-width="6" fill="none" opacity=".6"/>
+      <rect x="34" y="198" width="152" height="16" rx="4" fill="#2b1a12"/>
+      <rect x="98" y="194" width="24" height="24" rx="4" fill="none" stroke="#ffcf5a" stroke-width="4"/>
+      <circle cx="110" cy="98" r="44" fill="#f7cfae"/>
+      <path d="M64 100Q60 170 110 178Q160 170 156 100Q140 126 110 120Q80 126 64 100Z" fill="#fff"/>
+      <path d="M110 118Q92 102 78 120Q96 130 110 121Q124 130 142 120Q128 102 110 118Z" fill="#efeae2"/>
+      <circle cx="110" cy="108" r="9" fill="#f29a8a"/>
+      <circle cx="82" cy="106" r="7" fill="#f4a39a" opacity=".6"/><circle cx="138" cy="106" r="7" fill="#f4a39a" opacity=".6"/>
+      <path d="M88 94q6-7 12 0M120 94q6-7 12 0" stroke="#2b1a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M84 82q8-6 18-2M118 80q10-4 18 2" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M66 70Q84 16 138 26Q180 36 190 84Q164 52 142 58L156 72Z" fill="#d93a35"/>
+      <rect x="60" y="60" width="104" height="20" rx="10" fill="#fff"/>
+      <circle cx="190" cy="86" r="12" fill="#fff"/>
+      <g transform="rotate(-6 110 176)">
+        <rect x="70" y="150" width="80" height="52" rx="4" fill="#fffaf0" stroke="#e2c9a6" stroke-width="2"/>
+        <text id="sLetterTxt" x="110" y="182" font-size="12" text-anchor="middle" fill="#6b4a33" font-weight="700"></text>
+      </g>
+      <circle cx="70" cy="178" r="12" fill="#2f6b52"/><circle cx="150" cy="172" r="12" fill="#2f6b52"/>
+    </svg>
+    <div class="talk">
+      <p class="bubble" aria-live="polite"><span class="who">聖誕老人</span><span id="santaTxt"></span></p>
+      <button class="btn" id="go">叫快遞出發！</button>
+    </div>
+  </section>
+
+  <!-- 5 run -->
+  <section class="scene s-run" id="sRun" aria-label="快遞送達">
+    <svg class="bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2738"/><stop offset="1" stop-color="#2c6178"/></linearGradient>
+      <g id="tree"><path d="M0 -40L14 -12H7L18 6H-18L-7 -12H-14Z" fill="#1f4a3c"/></g></defs>
+      <rect width="800" height="500" fill="url(#sky)"/>
+      <circle cx="660" cy="80" r="34" fill="#fff5d6"/>
+      <g fill="#fff" opacity=".8"><circle cx="80" cy="60" r="1.6"/><circle cx="210" cy="110" r="1.2"/><circle cx="330" cy="40" r="1.8"/><circle cx="470" cy="90" r="1.3"/><circle cx="560" cy="30" r="1.5"/><circle cx="740" cy="160" r="1.2"/><circle cx="130" cy="170" r="1.1"/></g>
+      <path d="M0 252Q200 200 400 240T800 228V500H0Z" fill="#dfe9ef"/>
+      <use href="#tree" x="90" y="246"/><use href="#tree" x="140" y="240"/><use href="#tree" x="610" y="240"/><use href="#tree" x="660" y="246"/><use href="#tree" x="720" y="238"/><use href="#tree" x="40" y="252"/>
+      <rect y="258" width="800" height="242" fill="#f4f7f9"/>
+      <path d="M385 252H415L640 500H160Z" fill="#e3ecf1"/>
+      <path d="M398 252L300 500M402 252L500 500" stroke="#d2dee6" stroke-width="3"/>
+      <g fill="#ffd86b"><rect x="232" y="232" width="3" height="3"/><rect x="520" y="228" width="3" height="3"/><rect x="560" y="236" width="3" height="3"/></g>
+      <g id="decL" transform="translate(36 214)">
+        <rect x="8" y="-24" width="12" height="26" fill="#6b4a33"/>
+        <g class="smoke" fill="#fff"><circle cx="14" cy="-32" r="6"/><circle cx="20" cy="-44" r="8"/><circle cx="14" cy="-60" r="10"/></g>
+        <rect x="0" y="20" width="96" height="58" fill="#8d5a3a"/>
+        <path d="M-10 24L48 -14L106 24Z" fill="#d93a35"/>
+        <path d="M-10 24L48 -14L106 24L100 28Q90 20 80 28Q70 20 60 28Q50 20 40 28Q30 20 20 28Q10 20 0 28Z" fill="#fff" opacity=".95"/>
+        <rect x="12" y="36" width="20" height="18" rx="2" fill="#ffd86b"/><rect x="64" y="36" width="20" height="18" rx="2" fill="#ffd86b"/>
+        <path d="M22 36v18M12 45h20M74 36v18M64 45h20" stroke="#8d5a3a" stroke-width="2"/>
+        <rect x="40" y="48" width="16" height="30" rx="2" fill="#5a3824"/><circle cx="52" cy="64" r="1.6" fill="#ffcf5a"/>
+        <circle cx="48" cy="40" r="7" fill="none" stroke="#2f6b52" stroke-width="3"/><circle cx="48" cy="34" r="2" fill="#d93a35"/>
+        <g transform="translate(160 104)">
+        <rect x="-44" y="-40" width="88" height="22" rx="4" fill="#fffaf0" stroke="#d93a35" stroke-width="2"/>
+        <text y="-24" text-anchor="middle" font-size="13" font-weight="900" fill="#d93a35">快遞加油！</text>
+        <path d="M-36 -18v26M36 -18v26" stroke="#6b4a33" stroke-width="2"/>
+        <g class="cheer"><circle cx="-36" cy="14" r="7" fill="#f7cfae"/><path d="M-43 10L-36 -4L-29 10Z" fill="#2f6b52"/><rect x="-42" y="21" width="12" height="12" rx="4" fill="#2f6b52"/></g>
+        <g class="cheer" style="animation-delay:.15s"><circle cx="0" cy="16" r="7" fill="#f7cfae"/><path d="M-7 12L0 -2L7 12Z" fill="#d93a35"/><rect x="-6" y="23" width="12" height="12" rx="4" fill="#d93a35"/></g>
+        <g class="cheer" style="animation-delay:.3s"><circle cx="36" cy="14" r="7" fill="#f7cfae"/><path d="M29 10L36 -4L43 10Z" fill="#2f6b52"/><rect x="30" y="21" width="12" height="12" rx="4" fill="#2f6b52"/></g>
+        </g>
+      </g>
+      <g id="decR" transform="translate(712 330)">
+        <circle cy="0" r="30" fill="#fff" stroke="#cfdde6" stroke-width="2"/>
+        <circle cy="-44" r="20" fill="#fff" stroke="#cfdde6" stroke-width="2"/>
+        <circle cx="-7" cy="-48" r="2.5" fill="#222"/><circle cx="7" cy="-48" r="2.5" fill="#222"/>
+        <path d="M0 -42l14 4-14 2z" fill="#f28c28"/>
+        <path d="M-18 -28q18 10 36 0l-2 8q-16 8-32 0z" fill="#d93a35"/><rect x="8" y="-24" width="7" height="20" fill="#d93a35"/>
+        <rect x="-16" y="-72" width="32" height="10" fill="#222"/><rect x="-22" y="-63" width="44" height="5" fill="#222"/>
+        <path class="wave" d="M26 -6L52 -30" stroke="#6b4a33" stroke-width="4" stroke-linecap="round"/>
+        <circle cy="-6" r="2.5" fill="#222"/><circle cy="8" r="2.5" fill="#222"/>
+        <rect x="40" y="16" width="26" height="20" fill="#3b7dd8"/><rect x="51" y="16" width="5" height="20" fill="#fff"/>
+      </g>
+      <g id="decBL" transform="translate(78 478)">
+        <rect x="-6" y="-10" width="12" height="16" fill="#6b4a33"/>
+        <path d="M0 -150L40 -90H22L58 -40H36L74 10H-74L-36 -40H-58L-22 -90H-40Z" fill="#1f5a44"/>
+        <path d="M0 -164l5 10 11 1-8 7 3 11-11-6-11 6 3-11-8-7 11-1z" fill="#ffcf5a"/>
+        <g class="twinkle"><circle cx="-14" cy="-104" r="4" fill="#d93a35"/><circle cx="18" cy="-80" r="4" fill="#ffcf5a"/><circle cx="-26" cy="-58" r="4" fill="#8ec5ff"/><circle cx="30" cy="-34" r="4" fill="#d93a35"/><circle cx="-40" cy="-14" r="4" fill="#ffcf5a"/><circle cx="8" cy="-22" r="4" fill="#7fd1ae"/><circle cx="46" cy="-4" r="4" fill="#8ec5ff"/></g>
+        <rect x="56" y="-18" width="30" height="24" fill="#d93a35"/><rect x="68" y="-18" width="6" height="24" fill="#ffcf5a"/><rect x="88" y="-8" width="22" height="14" fill="#2f8a5f"/><rect x="97" y="-8" width="4" height="14" fill="#fff"/>
+      </g>
+      <g id="decBR" transform="translate(720 492)">
+        <ellipse cx="0" cy="2" rx="22" ry="6" fill="#fff"/>
+        <rect x="-3.5" y="-122" width="7" height="124" rx="2" fill="#6b4a33"/>
+        <path d="M-42 -116h74l11 19-11 19h-74z" fill="#e8cf9a" stroke="#8d5a3a" stroke-width="2"/>
+        <text x="-5" y="-100" text-anchor="middle" font-size="13" font-weight="900" fill="#6b4a33">北極</text>
+        <text id="kmPole" x="-5" y="-84" text-anchor="middle" font-size="13" font-weight="900" fill="#6b4a33">8,000 km</text>
+        <path d="M42 -70h-74l-11 19 11 19h74z" fill="#e8cf9a" stroke="#8d5a3a" stroke-width="2"/>
+        <text x="5" y="-54" text-anchor="middle" font-size="13" font-weight="900" fill="#6b4a33">你家</text>
+        <text x="5" y="-38" text-anchor="middle" font-size="13" font-weight="900" fill="#d93a35">0 km</text>
+        <path d="M-12 -126q12-8 24 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </g>
+      <g id="canes"></g>
+    </svg>
+    <div class="topbar"><p class="say" id="say"></p><p class="ticker" id="ticker" hidden></p></div>
+    <button class="hug" id="hug" hidden>抱抱！</button>
+    <div id="deerWrap">
+      <svg id="deer" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 380" aria-label="一位肌肉超壯的快遞員扛著你的願望">
+        <ellipse cx="150" cy="370" rx="70" ry="8" fill="rgba(0,0,0,.18)"/>
+        <g class="dbody">
+          <path class="x-roo fur" d="M176 284Q240 300 286 362Q236 352 168 300Z"/>
+          <g class="legL"><rect class="limb" x="124" y="298" width="14" height="54" rx="7"/><rect x="118" y="346" width="26" height="14" rx="6" fill="#2b1a12"/></g>
+          <g class="legR"><rect class="limb" x="162" y="298" width="14" height="54" rx="7"/><rect x="156" y="346" width="26" height="14" rx="6" fill="#2b1a12"/></g>
+          <path class="fur" d="M58 178Q150 150 242 178Q236 210 200 270Q150 282 100 270Q64 210 58 178Z"/>
+          <path class="fur2" d="M92 186Q120 176 146 188Q144 214 118 218Q96 214 92 186Z"/>
+          <path class="fur2" d="M208 186Q180 176 154 188Q156 214 182 218Q204 214 208 186Z"/>
+          <rect class="fur2" x="128" y="224" width="19" height="12" rx="5"/><rect class="fur2" x="153" y="224" width="19" height="12" rx="5"/><rect class="fur2" x="129" y="240" width="18" height="12" rx="5"/><rect class="fur2" x="153" y="240" width="18" height="12" rx="5"/>
+          <g class="x-roo"><ellipse class="fur" cx="143" cy="246" rx="3.5" ry="8"/><ellipse class="fur" cx="157" cy="246" rx="3.5" ry="8"/><ellipse class="fur" cx="150" cy="257" rx="12" ry="10"/><circle cx="146" cy="256" r="1.8" fill="#1a0f0a"/><circle cx="154" cy="256" r="1.8" fill="#1a0f0a"/><path class="fur2" d="M126 258Q150 276 174 258L174 268Q150 282 126 268Z"/></g>
+          <path d="M106 270L194 270L200 308L156 308L150 296L144 308L100 308Z" fill="#d93a35"/>
+          <rect x="104" y="264" width="92" height="10" rx="4" fill="#fff"/>
+          <path class="furS" d="M74 184Q36 150 50 118Q60 100 88 92" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <path class="furS" d="M226 184Q264 150 250 118Q240 100 212 92" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <ellipse class="fur2" cx="52" cy="142" rx="22" ry="16" transform="rotate(-60 52 142)"/>
+          <ellipse class="fur2" cx="248" cy="142" rx="22" ry="16" transform="rotate(60 248 142)"/>
+          <g class="x-deer">
+            <path d="M134 120Q124 102 118 96M126 106Q112 104 106 108M166 120Q176 102 182 96M174 106Q188 104 194 108" stroke="#e8cf9a" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <ellipse class="limb" cx="114" cy="134" rx="14" ry="7" transform="rotate(-25 114 134)"/>
+            <ellipse class="limb" cx="186" cy="134" rx="14" ry="7" transform="rotate(25 186 134)"/>
+            <ellipse class="fur" cx="150" cy="146" rx="30" ry="32"/>
+            <path d="M120 174Q150 188 180 174L178 186Q150 198 122 186Z" fill="#fff"/>
+            <ellipse cx="150" cy="162" rx="18" ry="13" fill="#c99470"/>
+            <circle cx="150" cy="156" r="8" fill="#e53935"/><circle cx="147" cy="153" r="2.5" fill="#fff" opacity=".8"/>
+          </g>
+          <g class="x-roo">
+            <ellipse class="fur" cx="134" cy="106" rx="9" ry="26" transform="rotate(-12 134 106)"/><ellipse class="fur2" cx="134" cy="108" rx="4" ry="18" transform="rotate(-12 134 108)"/>
+            <ellipse class="fur" cx="166" cy="106" rx="9" ry="26" transform="rotate(12 166 106)"/><ellipse class="fur2" cx="166" cy="108" rx="4" ry="18" transform="rotate(12 166 108)"/>
+            <ellipse class="fur" cx="150" cy="148" rx="28" ry="30"/>
+            <rect x="122" y="124" width="56" height="9" rx="4" fill="#d93a35"/>
+            <ellipse class="fur2" cx="150" cy="166" rx="16" ry="15"/>
+            <ellipse cx="150" cy="157" rx="6" ry="4" fill="#2b1a12"/>
+          </g>
+          <g class="x-snow">
+            <rect x="128" y="96" width="44" height="26" rx="3" fill="#222"/><rect x="128" y="112" width="44" height="5" fill="#d93a35"/><rect x="116" y="118" width="68" height="7" rx="3" fill="#222"/>
+            <circle cx="150" cy="148" r="30" fill="#fff" stroke="#cfdde6" stroke-width="2"/>
+            <path d="M120 174Q150 188 180 174L178 186Q150 198 122 186Z" fill="#d93a35"/>
+            <path d="M150 151L184 158L150 159Z" fill="#f28c28"/>
+            <g fill="#222"><circle cx="140" cy="165" r="1.8"/><circle cx="145" cy="168" r="1.8"/><circle cx="151" cy="169" r="1.8"/><circle cx="157" cy="168" r="1.8"/></g>
+          </g>
+          <g class="x-santa">
+            <path d="M118 132L150 92L194 110L184 134Z" fill="#d93a35"/>
+            <circle cx="195" cy="111" r="7" fill="#fff"/>
+            <circle cx="150" cy="150" r="27" fill="#f7cfae"/>
+            <path d="M121 150Q119 194 150 198Q181 194 179 150Q166 168 150 163Q134 168 121 150Z" fill="#fff"/>
+            <path d="M150 161Q140 153 131 163Q142 169 150 163Q158 169 169 163Q160 153 150 161Z" fill="#efeae2"/>
+            <rect x="117" y="125" width="66" height="12" rx="6" fill="#fff"/>
+            <circle cx="150" cy="155" r="5" fill="#f29a8a"/>
+            <rect x="100" y="252" width="100" height="10" fill="#2b1a12"/><rect x="143" y="250" width="14" height="14" rx="2" fill="none" stroke="#ffcf5a" stroke-width="3"/>
+          </g>
+          <g class="x-elf">
+            <path d="M124 146L102 126L128 158ZM176 146L198 126L172 158Z" fill="#f2b896"/>
+            <circle cx="150" cy="150" r="28" fill="#f7cfae"/>
+            <path d="M122 134L150 94L200 112L178 134Z" fill="#2f6b52"/>
+            <rect x="118" y="128" width="64" height="10" rx="5" fill="#fff"/>
+            <circle cx="201" cy="112" r="6" fill="#ffcf5a"/>
+            <circle cx="133" cy="158" r="5" fill="#f4a39a" opacity=".7"/><circle cx="167" cy="158" r="5" fill="#f4a39a" opacity=".7"/>
+          </g>
+          <circle cx="138" cy="141" r="4" fill="#1a0f0a"/><circle cx="162" cy="141" r="4" fill="#1a0f0a"/>
+          <path d="M129 130L144 135M171 130L156 135" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>
+          <path class="x-deer x-roo x-elf" d="M142 171Q150 177 158 171" stroke="#2b1a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="38" y="2" width="224" height="88" rx="14" fill="#fffaf0" stroke="#8d5a3a" stroke-width="6"/>
+          <text id="signEmoji" x="150" y="52" font-size="38" text-anchor="middle" font-family="sans-serif">🎁</text>
+          <text id="signText" x="150" y="79" font-size="16" text-anchor="middle" fill="#6b4a33" font-weight="700" font-family="sans-serif"></text>
+          <image id="signImg" x="46" y="8" width="208" height="76" preserveAspectRatio="xMidYMid meet" display="none"/>
+          <circle class="limb" cx="88" cy="90" r="14"/><circle class="limb" cx="212" cy="90" r="14"/>
+        </g>
+        <g fill="#ffcf5a">
+          <path class="spark" d="M20 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+          <path class="spark" style="animation-delay:.2s" d="M276 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="spark" style="animation-delay:.4s" d="M30 230l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/>
+          <path class="spark" style="animation-delay:.3s" d="M270 220l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+</div>
+
+<section class="result" id="result" hidden aria-live="polite">
+  <h2>願望送達！</h2>
+  <p>你的願望：<b id="rWish"></b></p>
+  <p>乖寶寶指數：<b id="rScore"></b></p>
+  <p>聖誕老人說：「<span id="rSanta"></span>」</p>
+  <p id="rPs" style="color:#8a6a52"></p>
+  <p>今天的快遞員：<b id="rCourier"></b></p>
+  <p>扛來了：<b id="rGift"></b></p>
+  <p id="rHug" style="color:#d95b86;font-weight:700"></p>
+  <div class="row">
+    <button class="btn" id="cardBtn">產生分享卡</button>
+    <button class="btn ghost" id="copy">複製文字</button>
+    <button class="btn ghost" id="again">再許一個願望</button>
+  </div>
+</section>
+</main>
+<p class="foot">願望會不會實現，不在聖誕老人的服務範圍內。快遞不提供退貨。<br><a href="https://github.com/jjss-c/arctic-post" target="_blank" rel="noopener">製作過程與原始碼：GitHub</a><br><span class="sig"><img src="data:image/png;base64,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" alt="jjss_c 的 logo" width="22" height="24"><span id="ver">v13.4</span> · made by jjss_c</span></p>
+<div class="modal" id="modal" hidden role="dialog" aria-label="分享卡">
+  <div class="mbox">
+    <img id="cardImg" alt="你的聖誕許願分享卡">
+    <p>手機長按圖片就能儲存，電腦按右鍵另存。</p>
+    <p class="mnote" id="mnote">長按沒有出現「儲存」？在 LINE、IG 等 App 裡開啟時常會這樣，可以改用 Safari 或 Chrome 開啟，或按「全螢幕」後直接截圖。</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="mshare" hidden>分享給朋友／存到相簿</button><button class="btn" id="mfull">全螢幕（方便截圖）</button><button class="btn ghost" id="mclose">關閉</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const short = (s, n) => s.length > n ? s.slice(0, n) + '…' : s;
+const GAME_URL = 'https://jjss-c.github.io/arctic-post/';
+/* jjss_c 的 logo（深咖啡色，蓋在分享卡右下角） */
+const SIG = new Image(); SIG.src = 'data:image/png;base64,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';
+
+/* ---------- content ---------- */
+const CATS = [
+  {k:['聖誕老人','santa','老公公'], e:['🎅','💝','🍪'], gift:['聖誕老人的親筆簽名照'], say:[
+    '我？……你確定？（害羞）好啦，先送你一張簽名照，本人平安夜很忙。',
+    '這是我第一次被許願，有點不知所措。先送你簽名照，要裱框喔。']},
+  {k:['麋鹿','馴鹿'], courier:'deer', e:['🦌','❤️','💪'], gift:['一隻麋鹿（本人）'], say:[
+    '麋鹿說牠等這句話等很久了，已經在路上。',
+    '麋鹿聽到之後，連夜加練了胸肌，說要給你最好的狀態。'], lines:['那我就……不走了。','你說的喔，我一天要吃三公斤蛋白粉。']},
+  {k:['袋鼠'], courier:'roo', e:['🦘','🥊','💪'], gift:['一隻袋鼠（附小孩）'], say:[
+    '袋鼠？北極沒有袋鼠……等等，牠自己從澳洲跳過來應徵了。'], lines:['聽說你在找我？我跟小孩都到了。']},
+  {k:['雪人'], courier:'snow', e:['☃️','❄️','🧣'], gift:['一個雪人（請冷藏）'], say:[
+    '雪人說可以去，但你家冷氣要開到 16 度。'], lines:['你家好熱，我先融一下。']},
+  {k:['精靈'], courier:'elf', e:['🧝','🎁','🔔'], gift:['一位精靈助理'], say:[
+    '精靈們搶著要去，最後猜拳決定。'], lines:['我是猜拳贏的那一個！']},
+  {k:['下雪','白色聖誕','看雪','snow'], e:['❄️','☃️','🍧'], gift:['一台刨冰機','一張北極賞雪體驗券','一顆永遠不融化的雪球'], say:[
+    '要下雪我盡力，但先送你一台刨冰機，自己製造比較快。']},
+  {k:['ai','gpt','claude','chatgpt','機器人','人工智慧'], e:['🤖','💬','✨'], gift:['一個很會講幹話的 AI','一張 AI 代寫作業體驗券（限用一次）'], say:[
+    '老實說，你現在看到的這句回覆，可能也是 AI 寫的。',
+    'AI？我這邊的精靈都還在用算盤。']},
+  {k:['龍蝦','龍眼'], e:['🦞','🍽️','✨'], gift:['一大盤好料','一張北極海鮮吃到飽體驗券'], say:[
+    '龍蝦？北極只有冷凍鱈魚，先湊合一下。',
+    '吃的我都准，聖誕老人親自認證。']},
+  {k:['龍'], e:['🐉','🐲','🔥','🥚'], gift:['一隻迷你龍','一顆龍蛋（請小心孵化）','一張馴龍學校體驗券'], say:[
+    '龍？北極只有麋鹿，牠們聽到之後很不爽，跑去健身房加練了。',
+    '龍的飼料比麋鹿貴十倍，還會噴火燒我的鬍子，給你迷你版。',
+    '一隻龍是吧？行，我叫最壯的那隻扛一隻過去給你，記得準備滅火器。']},
+  {k:['貸款','房貸','車貸','學貸','卡債','還債','負債','繳得起'], e:['🏦','📄','💪','🍀'], gift:['一張貸款全清證明（北極銀行開立）','一張「本月免繳」體驗券','一個會自己存錢的撲滿'], say:[
+    '貸款？我的雪橇也還在分期，我們一起加油。',
+    '北極銀行說你的信用很好，因為你很乖。',
+    '我叫精靈幫你算過了：撐過去，明年會輕鬆一點。']},
+  {k:['股市','股票','台股','美股','大漲','漲停','基金','投資','etf','比特幣','加密貨幣'], e:['📈','💹','🚀','💰'], gift:['一根純金紅K棒','一張「只漲不跌」護身符','一張北極證券 VIP 卡'], say:[
+    '股市我不懂，但麋鹿說牠的腿最近一直漲。',
+    '我把你的願望放在雪橇最前面，讓它一路往上衝。',
+    '北極的精靈都說在看盤，結果大家都在看極光。']},
+  {k:['錢','財','發財','致富','富翁','有錢','暴富','樂透','刮刮樂','發票','中獎','薪','加薪','年終','獎金','紅包','存款','賺','百萬','千萬','億','money','rich','美金','外幣'], e:['💰','💸','🪙','💎','🧧'], gift:['一大袋錢錢','一張北極銀行無限卡','一隻會招財的麋鹿撲滿'], say:[
+    '錢錢？我的精靈也在罷工要求加薪，你先排他們後面。',
+    '我送了一千多年的禮物，一毛錢都沒收過，你覺得我有錢嗎？',
+    '好啦，錢的事我想辦法。先說好，巧克力金幣也算錢。']},
+  {k:['脫單','脫魯','單身','男友','女友','男朋友','女朋友','對象','戀愛','戀人','愛情','真愛','被愛','愛人','結婚','嫁','娶','老公','老婆','另一半','喜歡的人','暗戀','告白','曖昧','約會','桃花','情人','boyfriend','girlfriend'], e:['💘','💐','💌','💍'], gift:['一支愛神的箭','一張北極月老約會體驗券','一束不會枯的玫瑰'], say:[
+    '這題連我都不會，我跟聖誕老婆婆是相親認識的。',
+    '已經幫你把願望轉給月老，但他說聖誕節他放假。',
+    '今天的快遞員說可以陪你聊天，但三句不離蛋白粉。']},
+  {k:['瘦','減肥','瘦身','體重','身材','胖','肥','腹肌','馬甲線','人魚線','健身','重訓','運動','跑步','肌肉','公斤'], e:['🏋️','💪','🥗','🏃'], gift:['一組啞鈴','一張北極健身房體驗券（教練是麋鹿）','一條吃不胖的魔法腰帶'], say:[
+    '你在跟一個平安夜吃掉幾億塊餅乾的人許這個願？',
+    '快遞員聽到這個願望眼睛都亮了，已經在暖身了。',
+    '可以，但你要先把桌上那塊蛋糕交出來。']},
+  {k:['升職','升遷','面試','錄取','offer','找工作','換工作','新工作','工作順利','好工作','創業','事業','業績','加薪'], e:['💼','📈','🏆','✨'], gift:['一封錄取通知','一張升職加薪體驗券','一份聖誕老人親筆推薦信'], say:[
+    '工作的事包在我身上，我在北極當了一千多年的老闆，很懂。',
+    '推薦信已經寫好了，署名：聖誕老人。效果如何不保證，但很有面子。',
+    '北極分部的精靈人資說你超適合，有空來面試一下。']},
+  {k:['上班','下班','加班','放假','休假','年假','連假','離職','辭職','老闆','主管','同事','退休','不想工作','工作','work'], e:['🏖️','🌴','🍹','🛌'], gift:['一張無限期假單','一張北極度假村體驗券','一件「老闆找不到我」隱身斗篷'], say:[
+    '我一年只上班一個晚上，這個願望我懂，但不能分你。',
+    '已經把你老闆列入今年的壞孩子名單，他會收到煤炭。',
+    '放假？精靈們聽到都哭了，我們十二月根本沒有假。']},
+  {k:['考試','考上','考過','考到','高分','滿分','成績','畢業','論文','學測','期末','期中','讀書','功課','作業','報告','研究所','留學','檢定','證照','多益','雅思','托福','國考','升學','上榜','pass'], e:['🎓','📜','💯','✏️'], gift:['一張金榜','一支必考上鉛筆','一張北極補習班體驗券（老師是精靈）'], say:[
+    '成績我幫不了，但可以叫精靈幫你一直按存檔。',
+    '榜單上的名字你自己寫，我負責幫你加油。',
+    '北極的精靈都在幫你集氣，雖然他們連九九乘法都不會。']},
+  {k:['遊戲','電玩','手遊','抽卡','轉蛋','卡池','課金','保底','歐氣','上分','排位','ssr'], e:['🎮','🕹️','🃏','✨'], gift:['一包必中 SSR','一張無限轉蛋券','一顆歐氣滿點水晶'], say:[
+    '抽卡運？我平安夜送禮的機率是 100%，分你一點。',
+    '精靈們偷偷幫你多抽了一發，結果……是保底。',
+    '我也想抽，但我的扭蛋機只會掉出襪子。']},
+  {k:['演唱會','追星','偶像','見面會','簽名會','門票','搶票','idol'], e:['🎤','🎟️','🌟','💜'], gift:['一張搖滾區門票','一張偶像見面會體驗券','一支超亮螢光棒'], say:[
+    '搶票我也搶不到，上次想看的那場，一秒就沒了。',
+    '快遞員說他也要跟你一起去，負責揮螢光棒。']},
+  {k:['手機','iphone','電腦','筆電','macbook','平板','ipad','相機','耳機','airpods','手錶','螢幕','鍵盤','遊戲機','switch','ps5','xbox','3c'], e:['📱','💻','🎧','📷','🔋'], gift:['一台全新 3C','一張北極 3C 免費升級券','一顆永遠不沒電的行動電源'], say:[
+    '新 3C？我的手機還是按鍵式的，你要不要先幫我升級。',
+    '精靈說這個要排隊，他們連自己的都還沒買到。',
+    '給你，但壞了不要來北極找我保固。']},
+  {k:['房子','買房','公寓','新家','搬家','汽車','機車','車子','跑車','買車','新車','特斯拉','鑰匙','tesla'], e:['🏠','🚗','🛵','🔑'], gift:['一把鑰匙','一張北極冰屋入住體驗券','一台麋鹿拉的雪橇（免油錢）'], say:[
+    '我在北極住了一千多年，房貸都還沒繳完，懂你。',
+    '我自己只有一台雪橇，而且麋鹿要自己養。',
+    '門牌我先幫你準備好了，房子你自己找。']},
+  {k:['長高','身高','變高','高一點'], e:['📏','🦒','🥛'], gift:['一雙增高鞋墊','一張北極長高體驗券（站上雪堆即可）'], say:[
+    '長高？我也想，我卡在這個高度一百多年了。',
+    '精靈們全部舉手說他們也要，排隊吧。']},
+  {k:['美麗','變美','更美','很美','美美','美女','帥哥','變漂亮','漂亮','好看','變帥','帥','顏值','氣質','皮膚','美白','痘痘','保養','化妝','穿搭','頭髮','凍齡','年輕','變可愛'], e:['🪞','💄','✨','💅'], gift:['一面魔鏡','一張北極醫美體驗券','一瓶麋鹿牌保濕霜','一張北極造型沙龍體驗券'], say:[
+    '你已經很好看了，我看你的字就知道。',
+    '魔鏡說你是全世界第二好看的，第一是我。',
+    '精靈說這個不用許，你本來就是。']},
+  {k:['自信','勇敢','聰明','學會','學習','學到','技能','進步','成長','變強','厲害','才藝','游泳','樂器','語言','學'], e:['📖','🌱','💡','🏅'], gift:['一本萬用技能書','一張北極才藝班體驗券','一顆自信滿滿糖'], say:[
+    '自信？你敢寫信給我，就已經很勇敢了。',
+    '禮物裡附了一張小卡，上面寫著：你本來就很棒。',
+    '精靈們學包禮物學了一千年還在學，你慢慢來就好。']},
+  {k:['鞋','衣服','外套','包包','購物','買買買','逛街','網購','新衣','香水','飾品','禮物'], e:['👟','🛍️','👜','🎁'], gift:['一張購物清單（已結帳）','一張北極百貨無限刷體驗券','一雙會自己走路的新鞋'], say:[
+    '購物清單收到了，精靈說很長，但看起來都是好東西。',
+    '新的東西配新的一年，剛剛好。',
+    '雪橇的行李艙已經塞滿你的包裹，麋鹿在抗議了。']},
+  {k:['北極','極光','芬蘭'], e:['🌌','❄️','🧭','🦌'], gift:['一張北極來回機票','一張極光導覽體驗券'], say:[
+    '想來北極玩？歡迎！但行李要自己搬，麋鹿只負責送禮。',
+    '極光我每天都看，已經看膩了，送你看。']},
+  {k:['出國','旅行','旅遊','度假','渡假','環遊世界','出去玩','去玩','機票','日本','韓國','歐洲','美國','東京','大阪','巴黎','travel','trip'], e:['✈️','🧳','🗺️','🗼'], gift:['一張機票','一張環遊世界體驗券','一個裝滿回憶的行李箱'], say:[
+    '想出國？我的雪橇只有平安夜營業，其他時間請搭飛機。',
+    '目的地我先幫你填北極了，記得帶外套。']},
+  {k:['吃','喝','美食','大餐','吃到飽','宵夜','零食','火鍋','蛋糕','甜點','巧克力','珍奶','奶茶','咖啡','炸雞','燒肉','牛排','壽司','拉麵','披薩','漢堡'], e:['🧋','🍰','🍗','🍜','🍲'], gift:['一大桌吃不完的好料','一張北極吃到飽體驗券','一杯超大珍奶'], say:[
+    '這太好實現了，我口袋剛好有……啊，被我吃掉了。',
+    '我叫快遞員去買了，但他只會點無糖去冰加蛋白粉。',
+    '吃是正確的人生方向，聖誕老人親自認證。']},
+  {k:['睡','休息','賴床','放空','耍廢','躺平'], e:['🛏️','😴','🧸','🌙'], gift:['一張超軟的床','一張北極溫泉睡眠體驗券','一顆秒睡枕頭'], say:[
+    '你想睡覺？我平安夜一晚要跑全世界，你覺得我睡過嗎？',
+    '准了。今晚我不爬你家煙囪，不吵你。',
+    '禮物送到了，快遞扛來的，可能有點汗味。']},
+  {k:['貓','喵','狗','汪','寵物','毛孩','柴犬','兔','倉鼠','鸚鵡'], e:['🐱','🐶','🐰','🐾'], gift:['一隻毛孩','一張北極毛孩咖啡廳體驗券','一包高級罐罐'], say:[
+    '毛孩收到！但麋鹿想問：牠哪裡不夠可愛？',
+    '已經派出一隻毛孩……牠在路上睡著了，先送照片給你。']},
+  {k:['世界和平','和平','地球','環境','沒有戰爭','動物'], e:['🌍','🕊️','🌱','🫶'], gift:['一隻和平鴿','一顆種得出森林的種子'], say:[
+    '世界和平？這願望好大，我今晚跟精靈們加班一起許。',
+    '我把這個願望貼在工作室最大的那面牆上了，每天看。']},
+  {k:['健康','平安','不要生病','身體好','長命百歲','順利','快樂','開心','幸福','好運','運氣','心想事成','萬事如意','一切都好'], e:['🍀','🌈','☀️','🫶'], gift:['一株四葉草','一張北極溫泉養生體驗券','一個麋鹿開光平安符'], say:[
+    '這是今年收到最棒的願望，准，而且加倍。',
+    '這個我最愛批准。祝你和你在乎的人都好好的。',
+    '收到！附贈快遞的健身菜單一份，不一定要照做。']},
+  {k:['朋友','家人','爸','媽','爺爺','奶奶','阿公','阿嬤','外公','外婆','小孩','孩子','閨蜜','兄弟','陪伴','團聚','回家'], e:['🫶','🤗','🏡','💞'], gift:['一個超大擁抱','一張全家北極旅遊體驗券','一張全家福合照（麋鹿入鏡）'], say:[
+    '這個我最愛送，而且免運費。',
+    '擁抱送到了，快遞剛跑完步有點喘，請多包涵。',
+    '有在乎的人真好，我幫你多包一層緞帶。']}
+];
+const GENERIC = {e:['🎁','🧸','🎄','⛄','🍪','🎀','🦄','🌟'], gift:['一個神秘禮物','一盒北極限定驚喜包','一張聖誕老人隨機體驗券'], say:[
+  '收到！雖然看不太懂你的字，總之先批准。',
+  '這個願望我先放進「明年再說」那一堆，那堆有點高。',
+  '嗯……很有創意。我叫最壯的那位送過去。',
+  '精靈們看完笑了五分鐘，然後說可以。',
+  '這是我今天收到的第 3,284,117 個願望，你的排第一（之一）。']};
+
+const COURIERS = {
+  deer:{name:'肌肉麋鹿', w:55, fur:'#9b6744', fur2:'#b57c55', limb:'#7a4a2e', intro:'麋鹿出動中……',
+    lines:['嘿咻！請簽收，不接受退貨。','我從北極一路深蹲過來的。','這箱我用臥推的姿勢扛了 {km} 公里。','簽收完幫我按個讚，我要趕去健身房。','禮物給你，蛋白粉我自己留著。']},
+  roo:{name:'肌肉袋鼠', w:20, fur:'#c98a4b', fur2:'#e2ad74', limb:'#a86c35', intro:'麋鹿今天請假……來的是肌肉袋鼠？！',
+    lines:['麋鹿請病假，我來代班。肚子裡那隻是實習生。','我從澳洲一路跳過來的，腳有點熱。','簽收一下，順便跟我的小孩打聲招呼。']},
+  snow:{name:'肌肉雪人', w:13, fur:'#f6f9fb', fur2:'#e3edf3', limb:'#6b4a33', edge:'#cfdde6', intro:'遠方來了一個……很壯的雪人？',
+    lines:['抱歉遲到了，我怕熱，只能晚上跑。','禮物有點冰，請盡快拆封。','送完我要趕快回冷凍庫。']},
+  santa:{name:'聖誕老人本人', w:0, fur:'#d93a35', fur2:'#e8584f', limb:'#2b1a12', intro:'等等……這不是快遞員，是聖誕老人本人！',
+    lines:['乖寶寶指數 100%，這種等級我一定要親自送。','我平常不出門的，你是今年的特例。','這一年你真的很棒，我想親手交給你。']},
+  elf:{name:'肌肉精靈', w:12, fur:'#f2c3a0', fur2:'#f8d6bb', limb:'#2f6b52', intro:'來的是一位有在練的精靈！',
+    lines:['我平常負責包裝，今天被抓來送貨。','老闆說這單很急，我就扛著跑過來了。','簽收完可以幫我寫五星好評嗎？']}
+};
+
+const B = (x, y, r, c) => '<path d="M' + (x-r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 1 ' + (2*r) + ' 0q0 ' + (r*.9) + ' -' + (r*.6) + ' ' + (r*1.4) + 'h-' + (r*.8) + 'q-' + (r*.6) + ' -' + (r*.5) + ' -' + (r*.6) + ' -' + (r*1.4) + 'z" fill="' + c + '"/><path d="M' + (x-r*.15) + ' ' + y + 'a' + (r*.15) + ' ' + r + ' 0 1 1 ' + (r*.3) + ' 0" fill="#fff" opacity=".35"/><rect x="' + (x-r*.3) + '" y="' + (y+r*1.7) + '" width="' + (r*.6) + '" height="' + (r*.45) + '" fill="#6b4a33"/>';
+const PG = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><ellipse cy="-4" rx="2.6" ry="4.2" fill="#222"/><ellipse cy="-3.4" rx="1.6" ry="3.2" fill="#fff"/><path d="M-.6 -7.4l1.8.5-1.2.6z" fill="#f28c28"/></g>';
+const ORIGINS = {
+  tw:{name:'台灣', cont:'亞洲', ll:[25.03,121.56], at:[836,184], sky:['#4d5fb8','#ffb27a'], label:'TAIWAN',
+    art:'<circle cx="44" cy="14" r="3" fill="#fff6d6"/><g fill="#ffb347"><rect x="12" y="14" width="3.4" height="4.4" rx="1"/><rect x="18" y="21" width="2.8" height="3.6" rx="1"/><rect x="41" y="25" width="3" height="3.8" rx="1"/><rect x="47" y="33" width="2.4" height="3" rx="1"/></g><path d="M7 46L16 36L24 42L32 34L42 41L53 33V56H7Z" fill="#3e4f8f" opacity=".85"/><path d="M7 56V48h4v-3h4v11zM38 56V46h4v-4h4v14zM46 56V49h7v7z" fill="#26305e"/><g fill="#ffd86b"><rect x="9" y="50" width="1" height="1"/><rect x="12.5" y="47" width="1" height="1"/><rect x="40" y="48" width="1" height="1"/><rect x="43.5" y="45" width="1" height="1"/><rect x="48" y="51" width="1" height="1"/></g><path d="M30 9v10" stroke="#1f4a3c" stroke-width="1.2"/>' + [0,1,2,3,4,5].map(i => '<path d="M25.4 ' + (18+i*5) + 'h9.2l-1.4 4.7h-6.4z" fill="' + (i%2 ? '#3f8a6a' : '#2f6b52') + '"/>').join('') + '<path d="M26.6 48h6.8l1 8h-8.8z" fill="#245a45"/>',
+    hi:'台灣來的信，聞起來有珍奶的味道。', start:'從台灣起飛！底下的夜市好香。', mid:'經過中國上空，有人在煮火鍋。', late:'快到了！北歐上空出現極光。', ev:['gull','cloud','loop','yeti','bear']},
+  jp:{name:'日本', cont:'亞洲', ll:[35.68,139.69], at:[892,126], sky:['#a8d8ff','#fff0f3'], label:'JAPAN',
+    art:'<circle cx="42" cy="17" r="5.5" fill="#e8463c"/><g fill="#fff"><ellipse cx="17" cy="20" rx="6" ry="2.2"/><ellipse cx="21" cy="18.5" rx="4" ry="2"/></g><path d="M3 52L30 22L57 52Z" fill="#5878a8"/><path d="M24 28.7L30 22L36 28.7L33.5 27.5L31.5 30L30 28L28.5 30L26.5 27.5Z" fill="#fff"/><rect x="7" y="50" width="46" height="6" fill="#7fb4e0"/><g fill="#d93a35"><rect x="11" y="41" width="1.6" height="10"/><rect x="18" y="41" width="1.6" height="10"/><rect x="9" y="39" width="13" height="1.6"/><rect x="10" y="42.4" width="11" height="1"/></g><path d="M7 9Q14 12 21 10" stroke="#6b4a33" stroke-width="1" fill="none"/><g fill="#ffb7c9"><circle cx="11" cy="11" r="1.6"/><circle cx="15" cy="12" r="1.4"/><circle cx="19.5" cy="10.5" r="1.6"/><circle cx="25" cy="25" r=".8"/><circle cx="38" cy="31" r=".8"/><circle cx="46" cy="37" r=".8"/></g>',
+    hi:'日本來的信，摺得好整齊，好有禮貌。', start:'從東京起飛！富士山說掰掰。', mid:'經過西伯利亞，零下 40 度，紙飛機開始發抖。', late:'快到了！北歐上空出現極光。', ev:['gull','cloud','loop','bear']},
+  kr:{name:'韓國', cont:'亞洲', ll:[37.57,126.98], at:[862,124], sky:['#2b2a5e','#c77dbb'], label:'KOREA',
+    art:'<g fill="#fff"><circle cx="12" cy="12" r=".6"/><circle cx="22" cy="10" r=".5"/><circle cx="46" cy="12" r=".6"/><circle cx="41" cy="19" r=".5"/><circle cx="35" cy="11" r=".4"/></g><circle cx="15" cy="21" r="3.2" fill="#fff3c4"/><path d="M7 50Q22 32 40 44T53 40V56H7Z" fill="#3a6b4a"/><rect x="29.2" y="12" width="1.6" height="24" fill="#e8e3f5"/><ellipse cx="30" cy="22" rx="5" ry="2.6" fill="#b9a6e0"/><rect x="27" y="22" width="6" height="1" fill="#fff3a0"/><path d="M27 39h6l-1.2-4h-3.6z" fill="#e8e3f5"/><g fill="#ffd86b"><circle cx="12" cy="51" r=".8"/><circle cx="18" cy="49" r=".8"/><circle cx="24" cy="52" r=".8"/><circle cx="40" cy="50" r=".8"/><circle cx="47" cy="48" r=".8"/><circle cx="35" cy="53" r=".8"/></g>',
+    hi:'韓國來的信，旁邊還附了一小盒泡菜。', start:'從首爾起飛！有人在烤肉。', mid:'經過西伯利亞，雪積得好厚。', late:'快到了！北歐上空出現極光。', ev:['gull','cloud','loop','bear']},
+  sg:{name:'新加坡', cont:'亞洲', ll:[1.35,103.82], at:[796,228], sky:['#ff9a6b','#ffd88a'], label:'SINGAPORE',
+    art:'<circle cx="30" cy="24" r="9" fill="#fff0a8" opacity=".9"/><rect x="7" y="48" width="46" height="8" fill="#4a90b8"/><path d="M33 48V31h3v17zM37.5 48V29h3v19zM42 48V31h3v17zM32 30.5h14v-2H32z" fill="#3b4a6b"/><path d="M7 48V40h4v8zM47 48V38h6v10z" fill="#55658a"/><g fill="#2f8a5f"><path d="M14 48l1-12h1l1 12z"/><path d="M10.5 36q5-4.5 10 0z"/><path d="M22 48l.8-9h1l.8 9z"/><path d="M19.8 39q3.7-3.4 7.4 0z"/></g><g fill="#ff7ab6"><circle cx="13" cy="35.4" r=".6"/><circle cx="18" cy="35.4" r=".6"/><circle cx="23.4" cy="38.5" r=".6"/></g><circle cx="47" cy="52" r="3.6" fill="#a8c957" stroke="#6f9a2e" stroke-width="1.2" stroke-dasharray="1 1"/>',
+    hi:'新加坡來的信，有點熱，還有一點榴槤味。', start:'從新加坡起飛！好熱，紙飛機都在流汗。', mid:'經過印度上空，咖哩的香味飄上來了。', late:'快到了！北歐上空出現極光。', ev:['sweat','cloud','loop','yeti']},
+  th:{name:'泰國', cont:'亞洲', ll:[13.75,100.5], at:[790,198], sky:['#ff9e4f','#ffe7a8'], label:'THAILAND',
+    art:'<circle cx="42" cy="17" r="5" fill="#ff6a33"/><rect x="7" y="49" width="46" height="7" fill="#c98a4b"/><path d="M7 49h46" stroke="#e8b070" stroke-width=".8"/><rect x="18" y="40" width="24" height="9" fill="#fff4d6"/><path d="M14 41L30 31L46 41Z" fill="#d93a35"/><path d="M18 35L30 27L42 35Z" fill="#e8a317"/><path d="M22 30L30 23L38 30Z" fill="#d93a35"/><path d="M30 23V12" stroke="#e8a317" stroke-width="1.4"/><rect x="28" y="43" width="4" height="6" fill="#6b4a33"/><g fill="#e8a317"><rect x="20" y="43" width="2" height="4"/><rect x="38" y="43" width="2" height="4"/></g><path d="M11 49q1-9 0-14" stroke="#6b4a33" stroke-width="1.4" fill="none"/><path d="M11 35q-5 0-6 3M11 35q5-1 6 2M11 35q-2-4-6-4M11 35q3-4 7-3" stroke="#2f8a5f" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M38 51.5h12l-2 2.5h-8z" fill="#6b4a33"/><path d="M42 51.5v-3h4z" fill="#ffcf5a"/>',
+    hi:'泰國來的信，有點辣，還有淡淡的芒果糯米味。', start:'從曼谷起飛！路邊攤的香味一路跟上來。', mid:'飛過喜馬拉雅山，從 33 度直接變零下。', late:'快到了！北歐上空出現極光。', ev:['sweat','elephant','yeti','cloud','loop']},
+  tr:{name:'土耳其', cont:'亞洲', ll:[41.01,28.98], at:[600,128], sky:['#8fb7e8','#ffd0a6'], label:'TÜRKİYE',
+    art:B(30,18,6,'#d93a35') + B(16,13,3.4,'#ffcf5a') + B(45,25,4,'#2fa39a') + B(41,11,2.4,'#ff8a3d') + B(21,27,2.6,'#8a6ad9') + '<path d="M7 56V44q3-6 6 0v12zM14 56V40q3.5-7 7 0v16zM34 56V42q3-6 6 0v14zM42 56V38q4-8 8 0v18z" fill="#d9a774"/><g fill="#a8744a"><ellipse cx="10" cy="43" rx="3.4" ry="1.4"/><ellipse cx="17.5" cy="39" rx="4" ry="1.5"/><ellipse cx="37" cy="41" rx="3.4" ry="1.4"/><ellipse cx="46" cy="37" rx="4.4" ry="1.6"/></g><g fill="#6b4a33"><rect x="16.5" y="46" width="2" height="2.6" rx="1"/><rect x="45" y="44" width="2" height="2.6" rx="1"/></g><rect x="7" y="53" width="46" height="3" fill="#c48d5a"/>',
+    hi:'土耳其來的信，裡面附了一顆軟糖，謝謝。', start:'從土耳其起飛！熱氣球陪你一起升空。', mid:'經過黑海上空，風有點大。', late:'快到了！北歐上空出現極光。', ev:['balloon','cloud','loop','gull']},
+  us:{name:'美國', cont:'北美洲', ll:[40.71,-74.01], at:[292,122], sky:['#7ec0ee','#dff1ff'], label:'NEW YORK',
+    art:'<g fill="#fff"><ellipse cx="15" cy="15" rx="6" ry="2"/><ellipse cx="44" cy="20" rx="5" ry="1.8"/></g><path d="M7 50V40h3v-4h3v14zM14 50V35h3v15zM40 50V36h4v-3h2v17zM47 50V40h6v10z" fill="#9bb3c9"/><path d="M43 33v-6h1v-4h.6v4h1v6z" fill="#9bb3c9"/><rect x="7" y="50" width="46" height="6" fill="#4f86b8"/><path d="M25 50h10l-1-6h-8z" fill="#8a9aa8"/><path d="M27 44l1-14h4l1 14z" fill="#4fa38f"/><circle cx="30" cy="28" r="2" fill="#4fa38f"/><path d="M28 26.5l-1-2M30 26l0-2.4M32 26.5l1-2" stroke="#4fa38f" stroke-width=".8"/><path d="M32 31l3-12" stroke="#4fa38f" stroke-width="1.6" stroke-linecap="round"/><path d="M35 19q-2-3 0-6q2 3 0 6z" fill="#ffb020"/><path d="M27.5 34h4" stroke="#3d8a78" stroke-width="1.6"/>',
+    hi:'美國來的信，郵資好貴，你辛苦了。', start:'從紐約起飛！自由女神幫忙揮手。', mid:'飛越大西洋，海面黑漆漆的。', late:'經過格陵蘭，底下好多冰山。', ev:['gull','cloud','loop','whale']},
+  ca:{name:'加拿大', cont:'北美洲', ll:[49.28,-123.12], at:[158,112], sky:['#5aa6d6','#e6f4ff'], label:'CANADA',
+    art:'<path d="M7 44L19 26L28 38L38 22L53 42V56H7Z" fill="#7a8fb0"/><path d="M15.5 31L19 26L22.5 31L20.5 30L19 31.5L17.5 30ZM34.5 27L38 22L41.5 27L39.5 26L38 27.5L36.5 26Z" fill="#fff"/><path d="M7 48Q20 44 30 47T53 46V56H7Z" fill="#fff"/><g fill="#2f6b52"><path d="M11 51L14 41L17 51Z"/><path d="M17 52L20.5 39L24 52Z"/><path d="M41 51L44 42L47 51Z"/><path d="M46 52L49 44L52 52Z"/></g><path d="M45 9l1.6 3 1.8-1-.6 3.4 2.4-1.2-.8 2 2 .6-3.2 2.4.6 1.4-3-.6v2.4h-.8v-2.4l-3 .6.6-1.4-3.2-2.4 2-.6-.8-2 2.4 1.2-.6-3.4 1.8 1z" fill="#d93a35"/><g fill="#fff"><circle cx="12" cy="14" r=".8"/><circle cx="20" cy="11" r=".7"/><circle cx="30" cy="15" r=".8"/><circle cx="26" cy="20" r=".6"/></g>',
+    hi:'加拿大來的信，上面黏著一片楓葉，好有禮貌。', start:'從溫哥華起飛！外面已經在下雪了。', mid:'飛過北極圈，底下全都是冰。', late:'快到了！極光近到好像摸得到。', ev:['maple','polar','cloud','loop']},
+  pe:{name:'祕魯', cont:'南美洲', ll:[-12.05,-77.04], at:[272,280], sky:['#7cc4f0','#e8f6ff'], label:'PERU',
+    art:'<path d="M7 40L14 30L20 38L26 24L33 34L44 22L53 34V56H7Z" fill="#5f9a68"/><path d="M29 42L36 14L43 42Z" fill="#3a6b45"/><ellipse cx="22" cy="27" rx="8" ry="1.8" fill="#fff" opacity=".9"/><ellipse cx="44" cy="18" rx="6" ry="1.5" fill="#fff" opacity=".85"/><g stroke="#86c08a" stroke-width="1"><path d="M8 45h26M10 48h28M8 51h32"/></g><g fill="#c9b79a"><rect x="12" y="42" width="5" height="3"/><rect x="19" y="41" width="4" height="4"/><rect x="25" y="42" width="5" height="3"/></g><g fill="#fff" stroke="#6b4a33" stroke-width=".5"><path d="M41 55v-5h7v5h-1v-3h-5v3z"/><path d="M47 50v-6h1.8v6z"/><ellipse cx="48.6" cy="44" rx="1.7" ry="1.1"/></g><path d="M47.6 43l-.3-1.6M48.8 43l.2-1.6" stroke="#6b4a33" stroke-width=".6"/>',
+    hi:'祕魯來的信，飛了好遠，辛苦了。旁邊那隻羊駝是誰？', start:'從祕魯起飛！安地斯山脈好高。', mid:'飛越赤道和大西洋，好長一段路。', late:'經過歐洲上空，快到了！', ev:['llama','sweat','whaleP','cloud']},
+  uk:{name:'英國', cont:'歐洲', ll:[51.51,-0.13], at:[466,80], sky:['#8c9aa8','#cdd6de'], label:'LONDON',
+    art:'<g fill="#6f7d8c"><ellipse cx="16" cy="12" rx="9" ry="3.5"/><ellipse cx="41" cy="11" rx="10" ry="3.5"/></g><g stroke="#eef4f8" stroke-width=".7" opacity=".85"><path d="M12 17l-1 3M18 19l-1 3M43 17l-1 3M48 23l-1 3M10 29l-1 3M44 29l-1 3M15 25l-1 3"/></g><rect x="7" y="51" width="46" height="5" fill="#5f7a8f"/><rect x="25" y="22" width="10" height="29" fill="#b58a4c"/><rect x="24" y="20" width="12" height="3" fill="#8d6a35"/><path d="M24.5 20L30 9L35.5 20Z" fill="#6b4a33"/><circle cx="30" cy="26.5" r="3.6" fill="#fff6dc" stroke="#6b4a33" stroke-width=".7"/><path d="M30 26.5V24.3M30 26.5h1.8" stroke="#3a2a20" stroke-width=".6"/><g stroke="#8d6a35" stroke-width=".6"><path d="M27 32v17M30 32v17M33 32v17"/></g><rect x="9" y="44" width="12" height="7" rx="1.2" fill="#d93a35"/><g fill="#fff" opacity=".85"><rect x="10.3" y="45.2" width="2.2" height="1.8"/><rect x="13.5" y="45.2" width="2.2" height="1.8"/><rect x="16.7" y="45.2" width="2.2" height="1.8"/></g><circle cx="12" cy="51.3" r="1.1" fill="#222"/><circle cx="18.5" cy="51.3" r="1.1" fill="#222"/><path d="M40 44q4.5-5 9 0z" fill="#2a2a2a"/><path d="M44.5 44v6" stroke="#2a2a2a" stroke-width=".7"/>',
+    hi:'英國來的信，有點濕，應該是下雨。', start:'從倫敦起飛！一出門就下雨。', mid:'飛越北海，風好大。', late:'快到了！北歐上空出現極光。', ev:['umbrella','gull','loop']},
+  fr:{name:'法國', cont:'歐洲', ll:[48.86,2.35], at:[503,115], sky:['#f7b2c4','#fde8d8'], label:'PARIS',
+    art:'<circle cx="15" cy="16" r="4.5" fill="#fff3c4"/><g fill="#fff"><ellipse cx="42" cy="14" rx="7" ry="2.2"/><ellipse cx="45" cy="12.5" rx="4" ry="1.8"/></g><rect x="7" y="47" width="46" height="3" fill="#8fc27a"/><rect x="7" y="50" width="46" height="6" fill="#86b5d6"/><path d="M30 9L31 18H29Z" fill="#6b4a33"/><path d="M28.6 18h2.8l1.6 10h-6z" fill="#7a5a3f"/><rect x="26" y="27.5" width="8" height="1.4" fill="#6b4a33"/><path d="M26.5 29h7l5 18h-4q-3.5-8-4.5-8t-4.5 8h-4z" fill="#7a5a3f"/><rect x="23.5" y="37.5" width="13" height="1.4" fill="#6b4a33"/><g fill="#ffe27a"><circle cx="30" cy="12" r=".7"/><circle cx="28" cy="24" r=".6"/><circle cx="32" cy="35" r=".6"/></g><path d="M9 46q4-5 9 0q-2-1.2-4.5-1.2T9 46z" fill="#e0a44a"/><path d="M45 44l3 3-3 1z" fill="#d93a35" opacity=".8"/>',
+    hi:'法國來的信，字好優雅，還有可頌的香味。', start:'從巴黎起飛！鐵塔在閃燈。', mid:'經過德國上空，有人在喝熱紅酒。', late:'快到了！北歐上空出現極光。', ev:['baguette','cloud','gull','loop']},
+  be:{name:'比利時', cont:'歐洲', ll:[50.85,4.35], at:[517,102], sky:['#9fd0ff','#eaf6ff'], label:'BELGIUM',
+    art:'<g fill="#fff"><ellipse cx="14" cy="14" rx="6" ry="2"/><ellipse cx="45" cy="18" rx="5" ry="1.8"/></g><g stroke="#a9b6c2" stroke-width="1.6"><path d="M30 14L30 44M30 29L20 21.5M30 29L40 21.5M30 29L20 36.5M30 29L40 36.5M30 14L20 21.5M30 14L40 21.5M30 44L20 36.5M30 44L40 36.5M20 21.5V36.5M40 21.5V36.5"/></g>' + [[30,14],[20,21.5],[40,21.5],[30,29],[20,36.5],[40,36.5],[30,44]].map(([x,y]) => '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="#d6dde4" stroke="#9aa6b2" stroke-width=".5"/><circle cx="' + (x-1.2) + '" cy="' + (y-1.2) + '" r="1.1" fill="#fff"/>').join('') + '<path d="M28 47l2-3 2 3" stroke="#a9b6c2" stroke-width="1.4" fill="none"/><rect x="7" y="48" width="46" height="8" fill="#e0b06a"/><g stroke="#c48d42" stroke-width=".6"><path d="M7 51h46M7 54h46M12 48v8M17 48v8M22 48v8M27 48v8M32 48v8M37 48v8M42 48v8M47 48v8"/></g><path d="M44 46h7l-.6 2h-5.8z" fill="#6b3a1e"/>',
+    hi:'比利時來的信，信封上沾了一點巧克力。', start:'從布魯塞爾起飛！整個城市都是鬆餅味。', mid:'經過荷蘭上空，底下好多腳踏車。', late:'快到了！北歐上空出現極光。', ev:['choco','cloud','gull','loop']},
+  eg:{name:'埃及', cont:'非洲', ll:[30.04,31.24], at:[578,162], sky:['#ffb85c','#ffefc4'], label:'EGYPT',
+    art:'<circle cx="42" cy="17" r="6" fill="#ff8f3d"/><path d="M14 16l2 1.4 2-1.4M20 12l1.6 1.1 1.6-1.1" stroke="#6b4a33" stroke-width=".7" fill="none"/><path d="M7 50Q18 44 30 49T53 47V56H7Z" fill="#e3b35f"/><path d="M9 50L22 31L35 50Z" fill="#d49a4a"/><path d="M22 31L35 50H27Z" fill="#b97f36"/><g stroke="#c08a3e" stroke-width=".4"><path d="M13 44h17M16 39h11M19 35h6"/></g><path d="M29 50L38 37L47 50Z" fill="#d49a4a"/><path d="M38 37L47 50H41Z" fill="#b97f36"/><path d="M7 54Q30 51.5 53 54.6V56H7Z" fill="#4f9fd0"/><path d="M44 52v-2.6l1-1 1.4-2 1.4 1.6 1-1.6 1.2 1v1.4h1.2l.6-2 .8.5-.8 3v1.7h-.8v-1.7h-4.4v1.7z" fill="#6b4a33"/>',
+    hi:'埃及來的信，有點沙沙的，應該是從沙漠來的。', start:'從開羅起飛！金字塔在跟你揮手。', mid:'飛越地中海，海好藍。', late:'快到了！北歐上空出現極光。', ev:['sand','camel','cloud','loop','gull']},
+  au:{name:'澳洲', cont:'大洋洲', ll:[-33.87,151.21], at:[922,326], sky:['#4fb3e8','#c9ecff'], label:'SYDNEY',
+    art:'<circle cx="44" cy="15" r="4.5" fill="#ffcf5a"/><g fill="#fff"><ellipse cx="18" cy="13" rx="6" ry="2"/></g><path d="M7 40Q20 26 33 40" fill="none" stroke="#5a6a7a" stroke-width="1.6"/><path d="M7 40h26" stroke="#5a6a7a" stroke-width="1.2"/><g stroke="#5a6a7a" stroke-width=".5"><path d="M11 35v5M15 32v8M19 31v9M23 31.5v8.5M27 33v7"/></g><rect x="7" y="46" width="46" height="10" fill="#2f86c2"/><path d="M24 46Q28 30 36 46ZM31 46Q37 28 44 46ZM39 46Q46 34 50 46Z" fill="#fff" stroke="#9fb6c4" stroke-width=".6"/><rect x="22" y="45" width="30" height="2" fill="#e8d9c0"/><path d="M10 51h7l-1.5 2h-4z" fill="#fff"/><path d="M13 51v-5l3 5z" fill="#fff"/><path d="M7 54q5-1.5 10 0t10 0t10 0t10 0t6 0" stroke="#8fd3ff" stroke-width=".6" fill="none"/>',
+    hi:'澳洲來的信，被太陽曬得有點黑。', start:'從雪梨起飛！這裡現在是夏天。', mid:'飛越赤道，從 35 度一路降到零下。', late:'快到了！北歐上空出現極光。', ev:['sweat','koala','cloud','gull','loop']},
+  aq:{name:'南極', cont:'南極洲', ll:[-90,0], at:[700,490], sky:['#1b2b5a','#4a7fb0'], label:'ANTARCTICA',
+    art:'<g fill="#fff"><circle cx="11" cy="10" r=".6"/><circle cx="24" cy="9" r=".5"/><circle cx="40" cy="10" r=".6"/><circle cx="49" cy="13" r=".5"/></g><path d="M7 20Q20 12 32 20T53 16V24Q40 28 30 24T7 28Z" fill="#7dffb0" opacity=".55"/><path d="M7 15Q22 8 34 14T53 11V15Q40 19 30 17T7 19Z" fill="#c58bff" opacity=".4"/><path d="M7 46L13 34L20 40L26 30L33 46Z" fill="#e8f6ff"/><path d="M26 30L33 46H26Z" fill="#bfe0f2"/><path d="M38 46L44 38L50 46Z" fill="#e8f6ff"/><path d="M44 38L50 46H45Z" fill="#bfe0f2"/><rect x="7" y="46" width="46" height="3" fill="#2b5d8a"/><rect x="7" y="49" width="46" height="7" fill="#f4fbff"/>' + PG(14,53,1) + PG(19,53.5,.8) + PG(24,53,1.05) + '<rect x="40" y="49.5" width="7" height="4.5" fill="#d93a35"/><path d="M48.5 54v-7" stroke="#6b4a33" stroke-width=".5"/><path d="M48.5 47h3l-1 1 1 1h-3z" fill="#ffcf5a"/>',
+    hi:'南極來的信？！你住在那裡嗎？企鵝們還好嗎？', start:'從南極起飛！企鵝們在幫你送行。', mid:'一路往北，飛越整個地球。', late:'從地球最南邊飛到最北邊，終於快到了！', ev:['penguin','whaleS','sweat','cloud']},
+  bo:{name:'玻利維亞', cont:'南美洲', ll:[-20.13,-67.49], at:[312,304], sky:['#7cc4ff','#e6f5ff'], label:'BOLIVIA',
+    art:'<rect x="7" y="32" width="46" height="24" fill="#bfe4ff"/><g fill="#fff"><ellipse cx="16" cy="15" rx="7" ry="2.4"/><ellipse cx="40" cy="20" rx="6" ry="2"/></g><g fill="#fff" opacity=".6"><ellipse cx="16" cy="49" rx="7" ry="2.4"/><ellipse cx="40" cy="44" rx="6" ry="2"/></g><path d="M7 32L14 29L20 31L28 28L36 31L44 29L53 32Z" fill="#8a9bb5"/><path d="M7 32L14 35L20 33L28 36L36 33L44 35L53 32Z" fill="#a9b8cc" opacity=".6"/><g fill="#3a2a20"><circle cx="24" cy="24.4" r="1.6"/><rect x="23" y="26" width="2" height="6" rx="1"/><circle cx="31" cy="25.6" r="1.4"/><rect x="30" y="27" width="2" height="5" rx="1"/></g><g fill="#3a2a20" opacity=".3"><circle cx="24" cy="39.6" r="1.6"/><rect x="23" y="32" width="2" height="6" rx="1"/><circle cx="31" cy="38.4" r="1.4"/><rect x="30" y="32" width="2" height="5" rx="1"/></g>',
+    hi:'玻利維亞來的信，信紙亮晶晶的，應該沾到了鹽巴。', start:'從玻利維亞起飛！天空之鏡裡有兩架紙飛機。', mid:'飛越亞馬遜雨林，底下一片綠油油。', late:'經過歐洲上空，快到了！', ev:['mirror','llama','sweat','cloud']},
+  br:{name:'巴西', cont:'南美洲', ll:[-22.91,-43.17], at:[336,300], sky:['#ffb35c','#ffe3a8'], label:'BRASIL',
+    art:'<circle cx="18" cy="17" r="5" fill="#ff7a3d"/><rect x="7" y="44" width="46" height="12" fill="#2f86c2"/><path d="M14 46Q18 32 26 32Q32 34 34 46Z" fill="#4f8a5b"/><path d="M30 46Q32 20 40 18Q48 20 50 46Z" fill="#3f7a4a"/><path d="M26 32L40 18" stroke="#3a2a20" stroke-width=".5"/><rect x="32" y="24" width="3" height="2.4" fill="#d93a35"/><path d="M7 51Q20 47.5 30 50.5T53 49.5V56H7Z" fill="#f3d28a"/><path d="M11 53q1-8 0-12" stroke="#6b4a33" stroke-width="1.2" fill="none"/><path d="M11 41q-4 0-5 3M11 41q4-1 5 2M11 41q-2-3-5-3M11 41q3-3 6-2" stroke="#2f8a5f" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+    hi:'巴西來的信，裡面夾了一張森巴舞的邀請函。', start:'從里約起飛！海灘上大家在跳森巴。', mid:'飛越赤道和大西洋，又熱又遠。', late:'經過歐洲上空，快到了！', ev:['toucan','sweat','whaleP','cloud']},
+  ar:{name:'阿根廷', cont:'南美洲', ll:[-34.6,-58.38], at:[306,350], sky:['#8fd0ff','#eef8ff'], label:'ARGENTINA',
+    art:'<path d="M12 14q3-2 6 0q3-2 6 0" stroke="#3a2a20" stroke-width=".8" fill="none"/><path d="M7 42L14 34L18 38L24 18L28 26L31 14L35 26L39 20L44 34L53 40V56H7Z" fill="#5a6f8f"/><path d="M22.5 22L24 18L25.5 22ZM29.6 18L31 14L32.4 18ZM37.8 23L39 20L40.2 23Z" fill="#fff"/><path d="M14 40l6 6h20l6-6z" fill="#e8f6ff"/><rect x="7" y="44" width="46" height="6" fill="#7fd3e0"/><path d="M7 50Q30 46 53 50V56H7Z" fill="#c9b27a"/>',
+    hi:'阿根廷來的信，聞起來有烤肉的香味。', start:'從阿根廷起飛！遠方的冰川在發光。', mid:'飛越整個南美洲和大西洋，好長一段路。', late:'經過歐洲上空，快到了！', ev:['condor','sweat','whaleP','cloud']},
+  gh:{name:'迦納', cont:'非洲', ll:[5.6,-0.19], at:[512,228], sky:['#ffcf5c','#fff0c4'], label:'GHANA',
+    art:'<path d="M14 50V30h32v20h-7V38H21v12z" fill="#e8e2d4"/><path d="M14 30h32v3H14z" fill="#d6cdb8"/><path d="M30 18l1.8 4 4.4.4-3.3 2.9 1 4.3-3.9-2.3-3.9 2.3 1-4.3-3.3-2.9 4.4-.4z" fill="#222"/><path d="M49 50q1-9 0-14" stroke="#6b4a33" stroke-width="1.2" fill="none"/><path d="M49 36q-4 0-5 3M49 36q4-1 5 2M49 36q-2-3-5-3M49 36q3-3 6-2" stroke="#2f8a5f" stroke-width="1.4" fill="none" stroke-linecap="round"/><rect x="7" y="50" width="4" height="6" fill="#ffcf5a"/><rect x="11" y="50" width="4" height="6" fill="#2f8a5f"/><rect x="15" y="50" width="4" height="6" fill="#d93a35"/><rect x="19" y="50" width="4" height="6" fill="#222"/><rect x="23" y="50" width="4" height="6" fill="#ffcf5a"/><rect x="27" y="50" width="4" height="6" fill="#2f8a5f"/><rect x="31" y="50" width="4" height="6" fill="#d93a35"/><rect x="35" y="50" width="4" height="6" fill="#222"/><rect x="39" y="50" width="4" height="6" fill="#ffcf5a"/><rect x="43" y="50" width="4" height="6" fill="#2f8a5f"/><rect x="47" y="50" width="4" height="6" fill="#d93a35"/><rect x="51" y="50" width="4" height="6" fill="#222"/>',
+    hi:'迦納來的信，聞起來有可可的香味。', start:'從阿克拉起飛！街上的鼓聲咚咚咚。', mid:'飛越撒哈拉沙漠，熱到發燙。', late:'快到了！北歐上空出現極光。', ev:['cocoa','camel','sweat','cloud']},
+  za:{name:'南非', cont:'非洲', ll:[-33.92,18.42], at:[540,322], sky:['#5fb0e8','#dff1ff'], label:'S. AFRICA',
+    art:'<circle cx="46" cy="14" r="4" fill="#ffcf5a"/><path d="M7 40L14 26H40L50 34L53 40V56H7Z" fill="#6f7f8f"/><path d="M14 26H40L41.5 28.5H12.6Z" fill="#fff"/><rect x="7" y="43" width="46" height="5" fill="#2f86c2"/><rect x="7" y="48" width="46" height="8" fill="#f0d79a"/>' + PG(15,54,.9) + PG(20,54.5,.75) + PG(46,54,.9) + '<circle cx="33" cy="51" r="2.4" fill="#e85a8a"/><circle cx="33" cy="51" r="1" fill="#ffcf5a"/>',
+    hi:'南非來的信，從地球的另一邊一路飛來，辛苦了。', start:'從開普敦起飛！桌山上鋪了一層雲。', mid:'一路往北，飛越整個非洲大陸。', late:'快到了！北歐上空出現極光。', ev:['giraffe','sweat','cloud','gull']},
+  mg:{name:'馬達加斯加', cont:'非洲', ll:[-18.88,47.51], at:[630,303], sky:['#ff9a5c','#ffe0a8'], label:'MADAGASCAR',
+    art:'<circle cx="30" cy="40" r="8" fill="#ffd27a" opacity=".9"/><g fill="#7a4a2e"><path d="M14 56V30h4v26z"/><path d="M28 56V26h5v30z"/><path d="M42 56V32h4v24z"/></g><g fill="#3f6b3a"><ellipse cx="16" cy="29" rx="5.5" ry="2.4"/><ellipse cx="30.5" cy="25" rx="6.5" ry="2.8"/><ellipse cx="44" cy="31" rx="5.5" ry="2.4"/></g><rect x="7" y="50" width="46" height="6" fill="#c9784a"/><path d="M24 56L28 50h5l4 6z" fill="#d99a6a"/>',
+    hi:'馬達加斯加來的信，旁邊有一隻狐猴想偷渡。', start:'從馬達加斯加起飛！猴麵包樹在揮手。', mid:'飛越整個非洲大陸，好遠好遠。', late:'快到了！北歐上空出現極光。', ev:['lemur','whaleS','sweat','cloud']},
+  nz:{name:'紐西蘭', cont:'大洋洲', ll:[-36.85,174.76], at:[968,356], sky:['#9ad4ff','#f0faff'], label:'NEW ZEALAND',
+    art:'<g fill="#fff"><ellipse cx="28" cy="13" rx="7" ry="2.2"/></g><path d="M7 50L12 20L22 46Z" fill="#3f6b55"/><path d="M36 46L47 15L53 30V50Z" fill="#335a48"/><path d="M45 21L47 15L49 21Z" fill="#fff"/><rect x="7" y="46" width="46" height="10" fill="#2f7fa8"/><path d="M16 51Q30 40 44 51Z" fill="#5fa86a"/><g fill="#fff"><ellipse cx="26" cy="47.5" rx="2.6" ry="1.8"/><ellipse cx="33" cy="46.4" rx="2.4" ry="1.7"/></g><g fill="#222"><circle cx="28.2" cy="47" r=".8"/><circle cx="35" cy="46" r=".8"/></g>',
+    hi:'紐西蘭來的信，旁邊還沾了一點羊毛。', start:'從奧克蘭起飛！底下的羊比人還多。', mid:'飛越赤道，從夏天一路飛進冬天。', late:'快到了！北歐上空出現極光。', ev:['kiwi','sweat','koala','cloud']},
+  it:{name:'義大利', cont:'歐洲', ll:[41.9,12.5], at:[538,120], sky:['#8ec9f0','#fff3dc'], label:'ITALIA',
+    art:'<g fill="#fff"><ellipse cx="14" cy="15" rx="6" ry="2"/></g><circle cx="46" cy="14" r="4" fill="#ffcf5a"/><rect x="7" y="48" width="46" height="8" fill="#7fbf6a"/><g transform="rotate(7 30 48)"><rect x="25.5" y="12" width="9" height="4" fill="#f4ecd8" stroke="#c9b79a" stroke-width=".5"/><rect x="24" y="16" width="12" height="32" fill="#f4ecd8" stroke="#c9b79a" stroke-width=".5"/><g stroke="#c9b79a" stroke-width=".5"><path d="M24 21h12M24 26h12M24 31h12M24 36h12M24 41h12"/></g><g fill="#c9b79a"><rect x="26" y="22" width="1.2" height="3"/><rect x="29.4" y="22" width="1.2" height="3"/><rect x="32.8" y="22" width="1.2" height="3"/><rect x="26" y="32" width="1.2" height="3"/><rect x="29.4" y="32" width="1.2" height="3"/><rect x="32.8" y="32" width="1.2" height="3"/></g></g><g stroke="#3a2a20" stroke-width=".8" fill="none" stroke-linecap="round"><path d="M44 42.5l-.4 3.4M43.6 45.9l-1.4 2.4M43.6 45.9l1.4 2.4M43.8 43.6l-4.4-1.4"/></g><circle cx="44.2" cy="41.2" r="1.3" fill="#3a2a20"/>',
+    hi:'義大利來的信，信封上有一塊披薩的油漬。', start:'從羅馬起飛！比薩斜塔還是斜的。', mid:'飛越阿爾卑斯山，好冷！', late:'快到了！北歐上空出現極光。', ev:['pizza','gull','cloud','loop']},
+  gr:{name:'希臘', cont:'歐洲', ll:[37.98,23.73], at:[564,134], sky:['#4fa8e8','#dff1ff'], label:'GREECE',
+    art:'<circle cx="46" cy="15" r="5" fill="#fff3a0"/><rect x="7" y="42" width="46" height="14" fill="#1f6fb8"/><path d="M7 46V30h10v-3h8v6h6v-4h10v17z" fill="#fff"/><path d="M8.5 30a4.5 4.5 0 0 1 9 0zM31 29a5 5 0 0 1 10 0z" fill="#2f6bd8"/><g fill="#2f6bd8"><rect x="11" y="35" width="2" height="3"/><rect x="20" y="37" width="2" height="3"/><rect x="27" y="38" width="2" height="3"/><rect x="35" y="34" width="2" height="3"/></g><path d="M7 52q4-2 8 0t8 0t8 0t8 0t8 0t6 0" stroke="#bfe6ff" stroke-width=".7" fill="none"/>',
+    hi:'希臘來的信，信封是藍白配色的，好美。', start:'從雅典起飛！愛琴海藍到發亮。', mid:'經過巴爾幹半島上空，風有點大。', late:'快到了！北歐上空出現極光。', ev:['dolphin','gull','cloud','loop']},
+  is:{name:'冰島', cont:'歐洲', ll:[64.15,-21.94], at:[440,63], sky:['#1b2b5a','#4a7fb0'], label:'ICELAND',
+    art:'<g fill="#fff"><circle cx="12" cy="11" r=".6"/><circle cx="26" cy="9" r=".5"/><circle cx="48" cy="12" r=".6"/></g><path d="M7 22Q20 13 32 21T53 17V25Q40 29 30 25T7 29Z" fill="#7dffb0" opacity=".55"/><path d="M7 46L16 36L24 42L34 32L44 40L53 36V56H7Z" fill="#2c3e50"/><path d="M28 47Q26 32 30 20Q34 32 32 47Z" fill="#dff4ff" opacity=".9"/><rect x="7" y="47" width="46" height="9" fill="#eaf2f8"/><g transform="translate(44 54)"><ellipse cy="-3" rx="2.4" ry="3.4" fill="#222"/><ellipse cx=".4" cy="-2.6" rx="1.5" ry="2.6" fill="#fff"/><path d="M1.8 -5l2.6 1-2.6 1z" fill="#f28c28"/></g>',
+    hi:'冰島來的信？鄰居耶，你怎麼不直接走過來？', start:'從冰島起飛！間歇泉幫你送行。', mid:'飛越挪威海，浪好大。', late:'快到了！其實你家附近就看得到極光。', ev:['puffin','geyser','cloud','loop']}
+};
+const NAMES = ['乖小孩一枚','還在等去年禮物的人','聖誕老人的頭號粉絲','今年真的有很乖（大概）','麋鹿的健身夥伴','只許一個願的客氣鬼','隔壁那個很吵的','襪子已經掛好的人','餅乾牛奶都準備好的人','被鬧鐘打敗365次的人','已讀不回但很乖的人','煙囪已經清好的人','熬夜但很努力的人','今年辛苦了的自己','每年都準時寫信的人'];
+const MARKS = {
+  tw:'<path d="M0 -21v4" stroke="#2f6b52" stroke-width="1"/><path d="M-3 -17h6l-1 3h-4zM-3 -13.5h6l-1 3h-4zM-3 -10h6l-1 3h-4zM-3 -6.5h6l-1 3h-4z" fill="#3f8a6a"/><path d="M-2.5 -3h5l1 3h-7z" fill="#2f6b52"/>',
+  jp:'<path d="M-10 0L0 -14L10 0Z" fill="#5878a8"/><path d="M-3.4 -9.2L0 -14L3.4 -9.2L1.6 -10L0 -8.6L-1.6 -10Z" fill="#fff"/>',
+  kr:'<path d="M-.7 -19h1.4v15h-1.4z" fill="#b9a6e0"/><ellipse cy="-12" rx="3.6" ry="1.9" fill="#8a76b5"/><path d="M-3 0h6l-1-4h-4z" fill="#8a76b5"/>',
+  sg:'<path d="M0 -12v-3" stroke="#6b4a33" stroke-width="1.2"/><circle cy="-6" r="6" fill="#a8c957" stroke="#6f9a2e" stroke-width="1.6" stroke-dasharray="1.2 1.2"/>',
+  th:'<path d="M0 -11V-18" stroke="#e8a317" stroke-width="1"/><path d="M-6 -6L0 -11L6 -6Z" fill="#e8a317"/><path d="M-9 -2L0 -8L9 -2Z" fill="#d93a35"/><rect x="-6" y="-2" width="12" height="3" fill="#fff4d6"/>',
+  tr:'<ellipse cy="-13" rx="5.5" ry="6.5" fill="#d93a35"/><path d="M0 -19.5a1.6 6.5 0 0 1 0 13a1.6 6.5 0 0 1 0-13" fill="#ffcf5a"/><path d="M-3 -8L-1.5 -4h3L3 -8Z" fill="#d93a35"/><rect x="-1.6" y="-4" width="3.2" height="3" fill="#6b4a33"/>',
+  us:'<path d="M-3 0h6l-1-3h-4z" fill="#8a9aa8"/><path d="M-1.8 -3l.6-9h2.4l.6 9z" fill="#4fa38f"/><circle cy="-13" r="1.7" fill="#4fa38f"/><path d="M1.2 -10l2-7" stroke="#4fa38f" stroke-width="1.3" stroke-linecap="round"/><path d="M3.2 -17q-1.4-2 0-4.4q1.4 2.4 0 4.4z" fill="#ffb020"/>',
+  ca:'<path transform="translate(0 -9)" d="M0 -9l2 4 2.2-1.2-.8 4.2 3-1.5-1 2.5 2.5.8-4 3 .8 1.7-3.8-.8V5h-1V2.7l-3.8.8.8-1.7-4-3 2.5-.8-1-2.5 3 1.5-.8-4.2L-2 -5z" fill="#d93a35"/>',
+  pe:'<g fill="#fff" stroke="#6b4a33" stroke-width=".7"><path d="M-6 0v-6h8v6h-1.5v-3.5h-5V0z"/><path d="M1 -6v-7h2v7z"/><ellipse cx="2.8" cy="-13" rx="2.1" ry="1.4"/></g>',
+  uk:'<rect x="-2.5" y="-14" width="5" height="14" fill="#b58a4c"/><path d="M-3 -14L0 -20L3 -14Z" fill="#6b4a33"/><circle cy="-11" r="1.6" fill="#fff6dc"/>',
+  fr:'<path d="M0 -21L.6 -15h-1.2zM-1 -15h2l1 5h-4zM-2.4 -10h4.8l3 10h-2.4q-2-5-3-5t-3 5h-2.4z" fill="#7a5a3f"/>',
+  be:'<g stroke="#8a96a2" stroke-width="1"><path d="M0 -18V-2M0 -10L-5 -14M0 -10L5 -14M0 -10L-5 -6M0 -10L5 -6M0 -18L-5 -14M0 -18L5 -14M0 -2L-5 -6M0 -2L5 -6"/></g><circle cx="0" cy="-18" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/><circle cx="-5" cy="-14" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/><circle cx="5" cy="-14" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/><circle cx="0" cy="-10" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/><circle cx="-5" cy="-6" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/><circle cx="5" cy="-6" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/><circle cx="0" cy="-2" r="2.1" fill="#d6dde4" stroke="#7a8692" stroke-width=".4"/>',
+  eg:'<path d="M-10 0L-2 -12L6 0Z" fill="#d49a4a"/><path d="M-2 -12L6 0H1Z" fill="#b97f36"/><path d="M3 0L8 -7L13 0Z" fill="#d49a4a"/><path d="M8 -7L13 0H10Z" fill="#b97f36"/>',
+  au:'<path d="M-9 0Q-6 -10 -1 0ZM-4 0Q0 -12 5 0ZM1 0Q6 -8 9 0Z" fill="#fff" stroke="#7f98a8" stroke-width=".7"/>',
+  bo:'<rect x="-10" y="-1" width="20" height="2.4" rx="1.2" fill="#bfe4ff"/><circle cy="-11" r="2.2" fill="#3a2a20"/><rect x="-1.1" y="-9" width="2.2" height="8" rx="1" fill="#3a2a20"/><circle cy="9" r="2.2" fill="#3a2a20" opacity=".35"/>',
+  br:'<path d="M-10 0Q-7 -9 -1 -9Q4 -19 10 0Z" fill="#3f7a4a"/><path d="M-3 -8L5 -15" stroke="#3a2a20" stroke-width=".6"/>',
+  ar:'<path d="M-10 0L-4 -14L0 -8L4 -16L10 0Z" fill="#5a6f8f"/><path d="M2.6 -12.6L4 -16L5.4 -12.6ZM-5 -11.6L-4 -14L-3 -11.6Z" fill="#fff"/>',
+  gh:'<path d="M0 -17l2.4 5 5.4.6-4 3.6 1.2 5.3L0 -5.3l-5 2.8 1.2-5.3-4-3.6 5.4-.6z" fill="#222" stroke="#ffcf5a" stroke-width="1"/>',
+  za:'<path d="M-11 0L-6 -9H6L11 0Z" fill="#6f7f8f"/><path d="M-6 -9H6L6.8 -7.6H-6.8Z" fill="#fff"/>',
+  mg:'<rect x="-2" y="-14" width="4" height="14" fill="#7a4a2e"/><ellipse cy="-15" rx="6.5" ry="2.8" fill="#3f6b3a"/>',
+  nz:'<ellipse cy="-5" rx="6" ry="4.6" fill="#7a5a3f"/><circle cx="5" cy="-8" r="2.4" fill="#7a5a3f"/><path d="M7 -8l6 2" stroke="#d9b38c" stroke-width="1.2"/><path d="M-2 -1v2M2 -1v2" stroke="#d9b38c" stroke-width="1"/>',
+  it:'<g transform="rotate(9)"><rect x="-2.8" y="-17" width="5.6" height="17" fill="#f4ecd8" stroke="#a8977a" stroke-width=".6"/><path d="M-2.8 -12h5.6M-2.8 -8h5.6M-2.8 -4h5.6" stroke="#a8977a" stroke-width=".5"/></g>',
+  gr:'<rect x="-6" y="-7" width="12" height="7" fill="#fff" stroke="#9fb6c4" stroke-width=".5"/><path d="M-5 -7a5 5 0 0 1 10 0z" fill="#2f6bd8"/>',
+  is:'<ellipse cy="-6" rx="4" ry="6" fill="#222"/><ellipse cx=".6" cy="-5.4" rx="2.6" ry="4.6" fill="#fff"/><path d="M3 -10l4 1.4-4 1.4z" fill="#f28c28"/>',
+  aq:'<ellipse cy="-6.5" rx="4" ry="6.5" fill="#222"/><ellipse cy="-5.6" rx="2.6" ry="5" fill="#fff"/><path d="M-.8 -11.5l2.8.7-1.9 1z" fill="#f28c28"/>'
+};
+const EGGS = ['我要聖誕老人','我要一隻麋鹿','我要一隻袋鼠','想要雪人陪我','想要一個精靈助理','家裡下雪','請 AI 幫我寫作業'];
+const PRESETS = ['我要錢錢','我要一隻龍','我要脫單','明年不想上班','瘦五公斤','家人都健康','想要新手機','抽卡都抽到 SSR','搶到演唱會門票','每天睡到自然醒','期末全部 all pass','吃一整年的火鍋','想要一隻貓','出國玩十次','買得起房子','老闆不要再找我','變美變帥','長高五公分','發票中一千萬','跟朋友一直好下去','腹肌自己長出來','薪水翻倍','天天有人請喝珍奶','明年一路順利','想去北極看極光','繳得起房貸車貸','股市大漲'];
+
+const QS = [
+  {q:'今年有沒有偷吃別人的零食？', a:[['沒有，我是天使',16],['有先問過才吃',12],['只吃一口',8],['吃完把包裝放回去',4],['吃完說是貓吃的',-4]]},
+  {q:'你的未讀訊息有幾則？', a:[['0 則，我秒回',16],['個位數',12],['大概 20 則',8],['紅點是 99+',4],['我把通知關了，世界好安靜',-4]]},
+  {q:'鬧鐘響了你都怎麼做？', a:[['馬上起床',16],['賴床一分鐘就起來',12],['再五分鐘，重複六次',8],['設了十個鬧鐘才起得來',4],['什麼鬧鐘？我是被太陽叫醒的',-4]]},
+  {q:'今年說過幾次「明天開始減肥」？', a:[['一次都沒有',16],['說過一次就做到了',12],['說過幾次',8],['每天都說',4],['邊吃宵夜邊說',-4]]},
+  {q:'用完的東西會放回原位嗎？', a:[['一定會',16],['大部分會',12],['看心情',8],['原位是哪裡？',4],['東西會自己走路',-4]]},
+  {q:'今年有好好跟朋友說謝謝嗎？', a:[['很常說',16],['重要的時候會說',12],['偶爾',8],['都用貼圖代替',4],['朋友應該要謝謝我',-4]]},
+  {q:'家裡的碗通常是誰洗？', a:[['我',16],['輪流洗',12],['誰最後吃誰洗',8],['泡著等明天',4],['碗會自己變乾淨',-4]]},
+  {q:'今年有幫助過別人嗎？', a:[['有，很多次',16],['有幾次',12],['幫忙按讚算嗎？',8],['我幫助了我自己',4],['我幫朋友吃掉了多的炸雞',-4]]},
+  {q:'看到「已讀」的訊息，你會？', a:[['馬上回',16],['想好再回',12],['等等再回',8],['已讀就是一種回覆',4],['截圖丟群組問大家怎麼回',-4]]},
+  {q:'收到不喜歡的禮物，你會？', a:[['真心說謝謝',16],['說謝謝並好好收著',12],['說謝謝，然後轉送',8],['默默放進抽屜',4],['當場問有沒有附發票',-4]]},
+  {q:'半夜肚子餓的時候？', a:[['喝水，睡覺',16],['吃一點水果',12],['只吃一點點',8],['開冰箱看三分鐘再關上',4],['我就是那個煮泡麵的人',-4]]},
+  {q:'今年健身房去了幾次？', a:[['每週都去',16],['一個月去幾次',12],['辦卡那天有去',8],['路過有算嗎？',4],['我是在捐錢給健身房',-4]]},
+  {q:'朋友說「我沒事」的時候，你會？', a:[['多陪他一下',16],['約他出來吃飯',12],['傳一個抱抱貼圖',8],['回「好喔」',4],['太好了，那我去睡了',-4]]},
+  {q:'你的房間現在長什麼樣子？', a:[['乾淨整齊',16],['有點亂但找得到東西',12],['亂中有序',8],['椅子上的衣服比衣櫃還多',4],['請不要打開那扇門',-4]]},
+  {q:'有人插隊的時候，你會？', a:[['好好提醒他',16],['輕咳兩聲暗示',12],['在心裡默默罵',8],['用眼神殺死他',4],['寫進今年給聖誕老人的信',-4]]},
+  {q:'搭車有空位的時候？', a:[['讓給更需要的人',16],['站著也很好',12],['坐下，但隨時準備讓',8],['衝刺搶位',4],['假裝睡著',-4]]},
+  {q:'今年有好好睡覺嗎？', a:[['每天都睡飽',16],['大部分有',12],['週末補眠',8],['睡前滑手機到兩點',4],['睡覺是什麼？可以吃嗎？',-4]]},
+  {q:'群組有人問問題，你會？', a:[['認真回答',16],['幫忙找資料',12],['等別人先回',8],['已讀潛水',4],['回一個「+1」',-4]]},
+  {q:'收到帳單的時候？', a:[['立刻繳清',16],['早就設好自動扣款',12],['截止前一天繳',8],['收到催繳才繳',4],['假裝沒看到',-4]]},
+  {q:'多久跟家人聯絡一次？', a:[['每天',16],['每週',12],['有事才打',8],['都是他們打來',4],['家人傳「你還活著嗎？」',-4]]},
+  {q:'早上出門前會整理儀容嗎？', a:[['一定會',16],['簡單梳個頭',12],['戴帽子解決',8],['口罩遮住一切',4],['出門才發現衣服穿反',-4]]},
+  {q:'今年點外送的頻率？', a:[['自己出門買，順便運動',16],['合併訂單省外送費',12],['偶爾叫一次',8],['一天兩餐都外送',4],['外送員都認得我了',-4]]},
+  {q:'你的手機相簿最多的是？', a:[['家人朋友的合照',16],['風景',12],['美食',8],['截圖',4],['一千張幾乎一樣的自拍',-4]]},
+  {q:'冬天洗澡的時候？', a:[['每天好好洗',16],['快速洗完',12],['在浴室門口猶豫十分鐘',8],['洗熱水澡洗到被趕出來',4],['今天很冷，明天再說',-4]]},
+  {q:'今年有對自己說過「你很棒」嗎？', a:[['常常說',16],['有說過',12],['心裡想過',8],['很少',4],['現在補說也算嗎？',16,'海關人員：算！你超棒！']]}
+];
+const verdict = s => s >= 95 ? '傳說級乖寶寶！願望插隊處理，再送你一個大擁抱。' : s >= 80 ? '很乖耶，准了！這一年辛苦你了。' : s >= 60 ? '有乖有乖，准了。明年也要好好照顧自己。' : s >= 40 ? '一半乖一半調皮，剛剛好，准！' : s >= 20 ? '小調皮一枚。不過我看得出來你很努力，還是准。' : '這分數……我先蓋個「特赦」章，明年我們一起加油。';
+const QUIP = {'16':['海關人員點點頭：模範公民。','海關人員在你名字旁畫了一顆星。','海關人員：好，乖一筆。','海關人員露出欣慰的微笑。'],
+  '12':['海關人員：嗯，還不錯。','海關人員點了一下頭。','海關人員：可以，過。'],
+  '8':['海關人員：嗯……普通。','海關人員推了推眼鏡。','海關人員：這個答案很誠實。'],
+  '4':['海關人員嘆了一口氣。','海關人員：你確定？','海關人員：……好吧。'],
+  '-4':['海關人員默默記下了。','海關人員：我什麼都沒聽到。','海關人員忍住不笑，扣分。','海關人員：這個我要寫進報告。','海關人員笑到扶著桌子，但還是扣分。']};
+const titleOf = s => s === 100 ? '聖誕老人親送 VIP' : s >= 95 ? '傳說級乖寶寶' : s >= 80 ? '北極認證好孩子' : s >= 60 ? '準乖寶寶' : s >= 40 ? '可愛小調皮' : s >= 20 ? '調皮搗蛋專家' : s > 0 ? '特赦候選人' : '北極特赦對象';
+const stampWord = s => s < 20 ? '特赦' : '已審核';
+const PS = ['P.S. 這一年辛苦了，記得對自己好一點。','P.S. 你比你想的還要棒。','P.S. 累的時候就休息，北極的燈一直為你亮著。','P.S. 明年也要好好吃飯、好好睡覺喔。','P.S. 謝謝你今年這麼努力。','P.S. 不管願望有沒有實現，你都值得被好好對待。','P.S. 有空記得跟在乎的人說聲謝謝，也跟自己說。'];
+
+/* ---------- sound ---------- */
+let ac = null, soundOn = true;
+function A(){ if(!ac){ try{ ac = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(ac && ac.state==='suspended') ac.resume(); return ac; }
+function tone(f, at, d, type, v){
+  const a = ac; if(!a || !soundOn) return;
+  const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + at;
+  o.type = type || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, s); g.gain.linearRampToValueAtTime(v || .14, s + .01); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+  o.connect(g); g.connect(a.destination); o.start(s); o.stop(s + d + .05);
+}
+function noise(dur, f1, f2, v){
+  const a = ac; if(!a || !soundOn) return;
+  const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i] = (Math.random()*2-1) * (1 - i/n);
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  src.buffer = b; f.type = 'bandpass'; f.frequency.setValueAtTime(f1, a.currentTime); f.frequency.exponentialRampToValueAtTime(f2, a.currentTime + dur);
+  g.gain.value = v; src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+}
+const whoosh = () => noise(1.2, 400, 2400, .12);
+const jingle = () => [659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>{ if(f){ tone(f, i*.13, .35, 'sine', .12); tone(f*2, i*.13, .2, 'triangle', .03); } });
+const ding = () => { tone(1046,0,.6,'sine',.12); tone(1318,.1,.7,'sine',.1); };
+const hoho = () => { tone(165,0,.22,'square',.05); tone(147,.28,.3,'square',.05); tone(131,.62,.4,'square',.05); };
+const thump = () => tone(70, 0, .12, 'sine', .3);
+const fanfare = () => [523,659,784,1046].forEach((f,i)=>tone(f, i*.12, i===3?.8:.25, 'triangle', .12));
+const blip = () => tone(880, 0, .08, 'triangle', .08);
+const stampS = () => { tone(110, 0, .15, 'square', .12); noise(.15, 300, 200, .2); };
+const sneeze = () => { tone(500, 0, .12, 'sawtooth', .05); noise(.35, 3000, 800, .25); };
+const squawk = () => { tone(1200, 0, .1, 'sawtooth', .04); tone(1000, .12, .12, 'sawtooth', .04); };
+
+$('#snd').addEventListener('click', e => { soundOn = !soundOn; e.currentTarget.textContent = '音效：' + (soundOn ? '開' : '關'); e.currentTarget.setAttribute('aria-pressed', soundOn); if(soundOn) A(); });
+
+/* ---------- helpers ---------- */
+const scenes = ['#sLetter','#sQuiz','#sMap','#sSanta','#sRun'];
+function show(i){ scenes.forEach((s,j)=>$(s).classList.toggle('on', i===j)); [...$('#steps').children].forEach((li,j)=>li.classList.toggle('on', j===i)); }
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove('on'), 2000); }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- letter ---------- */
+function chips(){
+  const list = shuffle(shuffle(EGGS).slice(0, 3).map(p => [p, 1]).concat(shuffle(PRESETS).slice(0, 7).map(p => [p, 0])));
+  $('#chips').innerHTML = list.map(([p, egg]) => '<button type="button" class="chip' + (egg ? ' egg' : '') + '" data-w="' + esc(p) + '">' + esc(p) + '</button>').join('') + '<button type="button" class="chip more" id="more">換一批 ↻</button>';
+}
+function stampInner(o){ const k = o.label.replace(/[^A-Z]/g,''); return '<defs><clipPath id="sc' + k + '"><rect x="7" y="7" width="46" height="58"/></clipPath><linearGradient id="sg' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + o.sky[0] + '"/><stop offset="1" stop-color="' + o.sky[1] + '"/></linearGradient></defs><rect x="1" y="1" width="58" height="70" rx="3" fill="#fff" stroke="#d93a35" stroke-width="1.6" stroke-dasharray="3 2.4"/><g clip-path="url(#sc' + k + ')"><rect x="7" y="7" width="46" height="58" fill="url(#sg' + k + ')"/>' + o.art + '<rect x="7" y="56.5" width="46" height="8.5" fill="#fffaf0"/></g><rect x="7" y="7" width="46" height="58" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/><text x="30" y="62.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#3a2a20" font-family="sans-serif" letter-spacing=".3">' + o.label + '</text><text x="51" y="61.8" text-anchor="end" font-size="3.4" font-weight="700" fill="#d93a35" font-family="sans-serif"></text><rect x="8.2" y="8.4" width="11.6" height="5.4" rx="1.4" fill="rgba(0,0,0,.28)"/><text x="9.5" y="12.5" font-size="4" font-weight="700" fill="#fff" font-family="sans-serif" opacity=".9">2026</text>'; }
+$('#from').innerHTML = [...new Set(Object.values(ORIGINS).map(o => o.cont))].map(c => '<optgroup label="' + c + '">' + Object.entries(ORIGINS).filter(([, o]) => o.cont === c).map(([k, o]) => '<option value="' + k + '">' + o.name + '</option>').join('') + '</optgroup>').join('');
+try{ const f = localStorage.getItem('xmas-from'); if(f && ORIGINS[f]) $('#from').value = f; }catch(e){}
+const setStamp = () => { $('#stampSvg').innerHTML = stampInner(ORIGINS[$('#from').value] || ORIGINS.tw); };
+setStamp();
+$('#from').addEventListener('change', () => { setStamp(); blip(); try{ localStorage.setItem('xmas-from', $('#from').value); }catch(e){} });
+function names(){ $('#names').innerHTML = shuffle(NAMES).slice(0, 5).map(n => '<button type="button" class="chip">' + esc(n) + '</button>').join('') + '<button type="button" class="chip more" id="moreN">換一批 ↻</button>'; }
+names();
+$('#names').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; if(b.id === 'moreN'){ names(); $('#moreN').focus(); return; } $('#name').value = b.textContent; blip(); });
+chips();
+$('#chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; if(b.id === 'more'){ chips(); $('#more').focus(); return; } $('#wish').value = b.dataset.w || b.textContent; $('#wish').focus(); });
+try{ const n = localStorage.getItem('xmas-name'); if(n) $('#name').value = n; }catch(e){}
+
+/* doodle */
+const cv = $('#cv'), cx = cv.getContext('2d');
+let pen = '#2a1c14', drawn = false, drawing = false, last = null;
+cx.lineCap = 'round'; cx.lineJoin = 'round';
+$('#drawT').addEventListener('click', () => { const d = $('#doodle'); d.hidden = !d.hidden; $('#drawT').setAttribute('aria-expanded', !d.hidden); $('#drawT').textContent = d.hidden ? '＋ 加一張塗鴉（會被扛在看板上）' : '－ 收起塗鴉'; });
+$('#sws').addEventListener('click', e => { const b = e.target.closest('.sw'); if(!b) return; pen = b.dataset.c; document.querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s === b)); });
+$('#clr').addEventListener('click', () => { cx.clearRect(0, 0, cv.width, cv.height); drawn = false; });
+const pt = e => { const r = cv.getBoundingClientRect(); return {x:(e.clientX - r.left) * cv.width / r.width, y:(e.clientY - r.top) * cv.height / r.height}; };
+cv.addEventListener('pointerdown', e => { drawing = true; last = pt(e); try{ cv.setPointerCapture(e.pointerId); }catch(_){} cx.fillStyle = pen; cx.beginPath(); cx.arc(last.x, last.y, 5, 0, Math.PI*2); cx.fill(); drawn = true; });
+cv.addEventListener('pointermove', e => { if(!drawing) return; const p = pt(e); cx.strokeStyle = pen; cx.lineWidth = 10; cx.beginPath(); cx.moveTo(last.x, last.y); cx.lineTo(p.x, p.y); cx.stroke(); last = p; drawn = true; });
+['pointerup','pointercancel','pointerleave'].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
+
+/* state */
+const st = {};
+let busy = false;
+
+function pickCourier(cat){
+  if(cat.courier) return cat.courier;
+  let r = Math.random() * 100;
+  for(const [id, c] of Object.entries(COURIERS)){ if((r -= c.w) < 0) return id; }
+  return 'deer';
+}
+
+$('#card').addEventListener('submit', e => {
+  e.preventDefault();
+  if(busy) return;
+  const wish = $('#wish').value.trim().replace(/\s+/g,' ');
+  const card = $('#card');
+  if(!wish){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); $('#wish').focus(); toast('先寫下一個願望喔'); return; }
+  busy = true; A(); blip();
+  st.wish = wish; st.name = $('#name').value.trim();
+  try{ localStorage.setItem('xmas-name', st.name); }catch(e){}
+  const low = wish.toLowerCase();
+  const hit = k => /^[a-z0-9]+$/.test(k) ? new RegExp('(^|[^a-z0-9])' + k + '([^a-z0-9]|$)').test(low) : low.includes(k);
+  st.cat = CATS.find(c => c.k.some(hit)) || GENERIC;
+  st.from = ORIGINS[$('#from').value] || ORIGINS.tw;
+  st.santa = pick(st.cat.say); st.ps = pick(PS); st.gift = pick(st.cat.gift);
+  st.emo = shuffle(st.cat.e).slice(0, 3);
+  st.cid = pickCourier(st.cat); st.cour = COURIERS[st.cid];
+  st.km = kmFrom(st.from);
+  st.no = 'NP2026-' + String(Math.floor(Math.random()*1e6)).padStart(6, '0');
+  st.line = pick(st.cat.lines || st.cour.lines).replace('{km}', st.km.toLocaleString('en-US'));
+  st.doodle = drawn ? cv.toDataURL('image/png') : null;
+  startQuiz();
+});
+$('#wish').addEventListener('keydown', e => { if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) $('#card').requestSubmit(); });
+
+/* ---------- quiz ---------- */
+let qs = [], qi = 0;
+function startQuiz(){
+  qs = shuffle(QS).slice(0, 5); qi = 0; st.score = 0;
+  $('#qcard').classList.remove('fold'); $('#okStamp').classList.remove('on');
+  renderQ(); show(1);
+}
+const cur = () => Math.max(0, Math.min(100, 20 + st.score));
+let qLock = false;
+function renderQ(){
+  const q = qs[qi]; qLock = false;
+  $('#qBody').innerHTML = '<p class="qnum">第 ' + (qi+1) + ' / 5 題　寄送前，請誠實回答</p><div class="hp" id="hp"><i id="hpBar" style="width:' + cur() + '%"></i><b id="hpTxt">乖寶寶指數 ' + cur() + '%</b></div><p class="qq">' + esc(q.q) + '</p><div class="opts">' +
+    shuffle(q.a).map(o => '<button class="opt" data-v="' + o[1] + '" data-q="' + esc(o[2] || '') + '">' + esc(o[0]) + '</button>').join('') + '</div><p class="quip" id="quip" aria-live="polite"></p>';
+  const first = $('#qBody .opt'); if(first) first.focus({preventScroll:true});
+}
+$('#qBody').addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if(o){
+    if(qLock) return; qLock = true;
+    const v = +o.dataset.v; st.score += v;
+    o.classList.add('picked'); document.querySelectorAll('#qBody .opt').forEach(b => b.disabled = true);
+    const card = $('#qcard'), cr = card.getBoundingClientRect(), r = o.getBoundingClientRect();
+    card.insertAdjacentHTML('beforeend', '<span class="dmg ' + (v < 0 ? 'minus' : 'plus') + '" style="left:' + (r.right - cr.left - 70) + 'px;top:' + (r.top - cr.top - 6) + 'px">' + (v > 0 ? '+' : '') + v + '</span>');
+    if(v < 0){ tone(140, 0, .25, 'square', .08); card.classList.remove('hit'); void card.offsetWidth; card.classList.add('hit'); } else { tone(660 + v*20, 0, .12, 'triangle', .1); tone(990 + v*20, .08, .14, 'triangle', .08); }
+    $('#hpBar').style.width = cur() + '%'; $('#hpTxt').textContent = '乖寶寶指數 ' + cur() + '%'; $('#hp').classList.toggle('down', v < 0);
+    $('#quip').textContent = o.dataset.q || pick(QUIP[String(v)] || QUIP['8']);
+    setTimeout(() => { card.querySelectorAll('.dmg').forEach(n => n.remove()); qi++; if(qi < 5) renderQ(); else showScore(); }, reduce ? 500 : 1500);
+    return;
+  }
+  if(e.target.closest('#seal')) seal();
+});
+function showScore(){
+  st.score = Math.max(0, Math.min(100, 20 + st.score));
+  $('#okWord').textContent = stampWord(st.score);
+  st.verdict = '乖寶寶指數 ' + st.score + '%，' + verdict(st.score);
+  st.title = titleOf(st.score);
+  st.special = st.score === 100 ? 'max' : st.score === 0 ? 'zero' : null;
+  if(st.special === 'max'){ st.cid = 'santa'; st.cour = COURIERS.santa; st.line = pick(COURIERS.santa.lines); }
+  if(st.special === 'zero' && !st.cat.courier){ st.cid = 'deer'; st.cour = COURIERS.deer; st.line = '特赦對象你好！聖誕老人交代，這包一定要親手交給你。明年我們一起加油！'; }
+  $('#qBody').innerHTML = '<p class="qnum">審核結果</p><p class="qq" style="margin:0">乖寶寶指數</p><p class="score" id="sc">0%</p><div class="meter"><i id="mt"></i></div><p class="ttl">稱號：「' + esc(st.title) + '」</p><p class="verdict">' + esc(verdict(st.score)) + '</p><button class="btn" id="seal">蓋章，摺成紙飛機寄出</button>';
+  requestAnimationFrame(() => { $('#mt').style.width = st.score + '%'; });
+  const t0 = performance.now();
+  const f = now => { const t = Math.min(1, (now - t0) / 1200); $('#sc').textContent = Math.round(st.score * (1 - Math.pow(1 - t, 3))) + '%'; if(t < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+  $('#okStamp').classList.add('on'); setTimeout(stampS, 500);
+}
+function seal(){
+  if(!$('#sQuiz').classList.contains('on')) return;
+  jingle();
+  $('#qcard').classList.add('fold');
+  setTimeout(()=>{ show(2); whoosh(); fly(); }, reduce ? 100 : 820);
+}
+
+/* ---------- map ---------- */
+const SV = 'http://www.w3.org/2000/svg';
+(() => {
+  let s = ''; for(let i=0;i<60;i++) s += '<circle cx="' + (Math.random()*1000).toFixed(0) + '" cy="' + (Math.random()*480).toFixed(0) + '" r="' + (Math.random()*1.2+.4).toFixed(1) + '" opacity="' + (Math.random()*.5+.15).toFixed(2) + '"/>';
+  $('#stars').innerHTML = s;
+  const C = [[294,137],[172,156],[230,190],[120,110],[310,330],[300,290],[500,107],[506,116],[540,90],[604,95],[586,170],[520,160],[560,250],[702,190],[760,150],[822,139],[836,164],[888,128],[789,238],[919,330],[880,300],[650,120],[700,90],[860,70]];
+  $('#cities').innerHTML = C.map(c => '<circle class="city" cx="' + c[0] + '" cy="' + c[1] + '" r="2.8" style="animation-delay:-' + (Math.random()*1.6).toFixed(2) + 's"/>').join('');
+})();
+const route = $('#route'), trail = $('#trail'), plane = $('#plane'), fx = $('#fx'), pb = $('#pb');
+let L = route.getTotalLength();
+function bubble(text, x, y){
+  if(!text){ pb.setAttribute('display','none'); return; }
+  pb.setAttribute('display','inline');
+  const tx = pb.querySelector('text'), rc = pb.querySelector('rect');
+  tx.textContent = text;
+  const w = tx.getComputedTextLength() + 24;
+  let by = y - 44; if(by < (VB[2] < 1000 ? VB[1] - 70 : 6)) by = y + 22;
+  const bx = Math.max(VB[0] + 6, Math.min(VB[0] + VB[2] - 6 - w, x - w/2));
+  rc.setAttribute('x', bx); rc.setAttribute('y', by); rc.setAttribute('width', w);
+  tx.setAttribute('x', bx + w/2); tx.setAttribute('y', by + 20);
+}
+const NO = {dx:0, dy:0, r:0};
+const EVENTS = {
+  gull:{cap:'一隻海鷗靠過來了……', say:'海鷗：這張紙可以吃嗎？', follow:true, sfx:squawk,
+    setup(){ fx.innerHTML = '<path id="gull" d="M-14 0Q-7 -10 0 0Q7 -10 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'; },
+    step(u, p){ const k = u < .5 ? u/.5 : 1; const away = u > .6 ? (u - .6) / .4 : 0;
+      $('#gull').setAttribute('transform', 'translate(' + (p.x + 22 + 120*(1-k) + 160*away) + ' ' + (p.y - 6 - 50*(1-k) - 90*away) + ') scale(1 ' + (1 + .4*Math.sin(u*50)) + ')'); },
+    off(u){ return u > .4 && u < .7 ? {dx:Math.sin(u*80)*3, dy:Math.cos(u*60)*3, r:Math.sin(u*90)*18} : NO; }},
+  cloud:{cap:'穿過一朵大雲……', say:'紙飛機：好冰！有點濕了。', follow:true,
+    setup(){ fx.innerHTML = '<g id="cloud" fill="#fff" opacity=".92"><circle cx="0" cy="0" r="22"/><circle cx="24" cy="-8" r="26"/><circle cx="50" cy="2" r="20"/><rect x="-10" y="0" width="64" height="20" rx="10"/></g>'; },
+    step(u, p){ $('#cloud').setAttribute('transform', 'translate(' + (p.x + 140 - 300*u) + ' ' + (p.y - 4) + ')'); },
+    off(u){ return {dx:0, dy:Math.sin(u*Math.PI)*6, r:0}; }},
+  yeti:{cap:'喜馬拉雅山上有人在揮手！', say:'雪人：順便幫我也許個願！', at:[742,150],
+    setup(){ fx.innerHTML = '<g transform="translate(742 168)"><path d="M-40 14L0 -22L40 14Z" fill="#fff" opacity=".9"/><circle cy="-6" r="8" fill="#fff" stroke="#cfdde6"/><circle cy="8" r="11" fill="#fff" stroke="#cfdde6"/><circle cx="-3" cy="-8" r="1.3" fill="#222"/><circle cx="3" cy="-8" r="1.3" fill="#222"/><path d="M0 -6L7 -4L0 -3Z" fill="#f28c28"/><path class="wave" d="M8 4L20 -8" stroke="#6b4a33" stroke-width="2.5" stroke-linecap="round"/></g>'; },
+    step(){}, off(){ return NO; }},
+  bear:{cap:'西伯利亞的北極熊打了個噴嚏！', say:'北極熊：哈～啾！', at:[690,98], sfx:sneeze,
+    setup(){ fx.innerHTML = '<g transform="translate(690 112)"><circle cx="-11" cy="-11" r="5" fill="#fff"/><circle cx="11" cy="-11" r="5" fill="#fff"/><ellipse rx="15" ry="13" fill="#fff"/><ellipse cy="5" rx="7" ry="5" fill="#e8eef0"/><circle cy="2" r="2.5" fill="#222"/><path d="M-6 -3l3 1M6 -3l-3 1" stroke="#222" stroke-width="2" stroke-linecap="round"/></g>'; },
+    step(){}, off(u){ return u > .25 ? {dx:0, dy:-36*Math.sin(Math.min(1,(u-.25)/.75)*Math.PI), r:-20*Math.sin(Math.min(1,(u-.25)/.75)*Math.PI)} : NO; }},
+  loop:{cap:'紙飛機好像迷路了……', say:'紙飛機：我是不是飛錯了？喔沒有。', follow:true,
+    setup(){ fx.innerHTML = ''; }, step(){},
+    off(u){ const a = u * Math.PI * 2; return {dx:26*Math.sin(a), dy:-26*(1 - Math.cos(a)), r:-360*u}; }}
+,
+  whale:{cap:'大西洋上有一隻鯨魚！', say:'鯨魚：噗～順風送你一程！', at:[432,108],
+    setup(){ fx.innerHTML = '<g transform="translate(432 118)"><ellipse rx="20" ry="9" fill="#2b5d78"/><path d="M18 -2L30 -10L28 2L32 10L18 4Z" fill="#2b5d78"/><circle cx="-11" cy="-2" r="1.6" fill="#fff"/><path d="M-6 -9Q-8 -22 -14 -26M-6 -9Q-4 -22 2 -26M-6 -9V-28" stroke="#bfe6ff" stroke-width="2.5" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/></path></g>'; },
+    step(){}, off(u){ return {dx:0, dy:-24*Math.sin(u*Math.PI), r:-12*Math.sin(u*Math.PI)}; }},
+  umbrella:{cap:'倫敦果然在下雨……', say:'紙飛機：一出門就下雨，借把傘。', follow:true,
+    setup(){ fx.innerHTML = '<g id="umb"><path d="M-18 0Q0 -22 18 0Z" fill="#d93a35"/><path d="M0 0V14" stroke="#3a2a20" stroke-width="2"/></g><g id="rain" stroke="#bfe6ff" stroke-width="2" stroke-linecap="round"></g>'; },
+    step(u, p){ $('#umb').setAttribute('transform', 'translate(' + p.x + ' ' + (p.y - 26) + ')'); let s = ''; for(let i=0;i<10;i++){ const rx = p.x - 60 + i*13, ry = p.y - 60 + ((u*400 + i*37) % 110); s += '<path d="M' + rx + ' ' + ry + 'l-3 8"/>'; } $('#rain').innerHTML = s; },
+    off(u){ return {dx:0, dy:Math.sin(u*20)*2, r:0}; }},
+  sweat:{cap:'經過赤道附近，熱到不行……', say:'紙飛機：好熱，我快變成濕紙巾了。', follow:true,
+    setup(){ fx.innerHTML = '<g id="sun" transform="translate(0 0)"><circle r="16" fill="#ffcf5a"/><circle r="24" fill="#ffcf5a" opacity=".25"/></g><g id="drops" fill="#8fd3ff"></g>'; },
+    step(u, p){ $('#sun').setAttribute('transform', 'translate(' + (p.x + 70) + ' ' + (p.y - 40) + ')'); let s = ''; for(let i=0;i<4;i++){ const k = (u*3 + i*.25) % 1; s += '<path d="M' + (p.x - 10 + i*7) + ' ' + (p.y + 6 + k*26) + 'q-3 5 0 7q3 -2 0 -7z" opacity="' + (1 - k) + '"/>'; } $('#drops').innerHTML = s; },
+    off(u){ return {dx:0, dy:Math.sin(u*Math.PI)*8, r:Math.sin(u*30)*6}; }}
+};
+const anch = (at, cap, say, art, off, sfx) => ({cap, say, at, sfx, setup(){ fx.innerHTML = art; }, step(){}, off: off || (() => NO)});
+const lift = u => ({dx:0, dy:-24*Math.sin(u*Math.PI), r:-12*Math.sin(u*Math.PI)});
+const whaleArt = (x, y) => '<g transform="translate(' + x + ' ' + y + ')"><ellipse rx="20" ry="9" fill="#2b5d78"/><path d="M18 -2L30 -10L28 2L32 10L18 4Z" fill="#2b5d78"/><circle cx="-11" cy="-2" r="1.6" fill="#fff"/><path d="M-6 -9Q-8 -22 -14 -26M-6 -9Q-4 -22 2 -26M-6 -9V-28" stroke="#bfe6ff" stroke-width="2.5" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite"/></path></g>';
+const bearArt = (x, y) => '<g transform="translate(' + x + ' ' + y + ')"><circle cx="-11" cy="-11" r="5" fill="#fff"/><circle cx="11" cy="-11" r="5" fill="#fff"/><ellipse rx="15" ry="13" fill="#fff"/><ellipse cy="5" rx="7" ry="5" fill="#e8eef0"/><circle cy="2" r="2.5" fill="#222"/><circle cx="-5" cy="-4" r="1.6" fill="#222"/><circle cx="5" cy="-4" r="1.6" fill="#222"/></g>';
+Object.assign(EVENTS, {
+  whaleS: anch([650,318], '印度洋上有一隻鯨魚！', '鯨魚：噗～順風送你一程！', whaleArt(650, 332), lift),
+  whaleP: anch([398,196], '大西洋上有一隻鯨魚！', '鯨魚：從祕魯來的？好遠喔，送你一程！', whaleArt(398, 210), lift),
+  polar: anch([385,36], '格陵蘭的北極熊抬頭看你！', '北極熊：加拿大來的？我們是鄰居耶。', bearArt(385, 54)),
+  llama: anch([306,226], '安地斯山上的羊駝抬頭了……', '羊駝：呸！（吐了一口口水）', '<g transform="translate(306 242)"><path d="M-8 6v-8h12v8h-2v-5h-8v5z" fill="#fff" stroke="#8a6a52"/><path d="M2 -2v-10h3v10z" fill="#fff" stroke="#8a6a52"/><ellipse cx="5" cy="-12" rx="3.2" ry="2" fill="#fff" stroke="#8a6a52"/><path d="M3.5 -14l-.5-3M5.5 -14l.5-3" stroke="#8a6a52"/><circle cx="5.6" cy="-12.6" r=".9" fill="#222"/><path d="M9 -13q10-6 18-22" stroke="#8fd3ff" stroke-width="2.4" fill="none" stroke-dasharray="3 4"><animate attributeName="stroke-dashoffset" values="14;0" dur=".5s" repeatCount="indefinite"/></path></g>', u => u > .3 ? {dx:Math.sin(u*70)*3, dy:0, r:Math.sin(u*80)*10} : NO, () => noise(.3, 2500, 900, .2)),
+  elephant: anch([782,176], '河邊的大象舉起鼻子！', '大象：幫你噴點水降溫～', '<g transform="translate(782 196)"><ellipse rx="11" ry="8" fill="#9aa5b1"/><circle cx="-10" cy="-4" r="6.5" fill="#9aa5b1"/><ellipse cx="-6" cy="-4" rx="3.2" ry="5.2" fill="#8794a1"/><path d="M-15 -4Q-22 -10 -20 -17" stroke="#9aa5b1" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-6" r="1.1" fill="#222"/><rect x="-7" y="5" width="3.4" height="5" fill="#9aa5b1"/><rect x="4" y="5" width="3.4" height="5" fill="#9aa5b1"/><path d="M-20 -18Q-26 -34 -10 -42M-20 -18Q-12 -36 4 -38" stroke="#8fd3ff" stroke-width="2.4" fill="none" stroke-dasharray="3 3"><animate attributeName="stroke-dashoffset" values="12;0" dur=".5s" repeatCount="indefinite"/></path></g>'),
+  penguin: anch([700,446], '南極的企鵝們在揮翅膀送行！', '企鵝：北極有北極熊，小心喔！', '<g transform="translate(700 474)">' + [-16,0,16].map(dx => '<g transform="translate(' + dx + ' 0)"><ellipse cy="-6" rx="5" ry="8" fill="#222"/><ellipse cy="-5" rx="3.2" ry="6" fill="#fff"/><path d="M-1 -12.4l3 .8-2 1.2z" fill="#f28c28"/><path class="wave" d="M4 -8l5 -5" stroke="#222" stroke-width="2.5" stroke-linecap="round"/></g>').join('') + '</g>'),
+  koala: anch([900,282], '澳洲的無尾熊醒來了一下。', '無尾熊：要去北極啊……那我先睡了。', '<g transform="translate(905 304)"><path d="M-19 16V-18" stroke="#8a6a52" stroke-width="5"/><circle cx="-7" cy="-4" r="10" fill="#9aa0a6"/><circle cx="-16" cy="-11" r="5" fill="#9aa0a6"/><circle cx="2" cy="-11" r="5" fill="#9aa0a6"/><circle cx="-16" cy="-11" r="2.6" fill="#e8e8e8"/><circle cx="2" cy="-11" r="2.6" fill="#e8e8e8"/><ellipse cx="-7" cy="-1" rx="3" ry="4" fill="#333"/><path d="M-12 -6h3M-5 -6h3" stroke="#333" stroke-width="1.4" stroke-linecap="round"/><text x="6" y="-14" font-size="11" fill="#fff" font-weight="700">z</text><text x="12" y="-22" font-size="8" fill="#fff" font-weight="700">z</text></g>'),
+  maple:{cap:'紙飛機黏到一片楓葉……', say:'紙飛機：我現在是加拿大限定版了。', follow:true,
+    setup(){ fx.innerHTML = '<g id="lv"></g>'; },
+    step(u, p){ let s = ''; for(let i=0;i<5;i++){ const a = u*6 + i*1.3, r = 30 - u*18; s += '<path transform="translate(' + (p.x + Math.cos(a)*r) + ' ' + (p.y + Math.sin(a)*r*.6) + ') rotate(' + (a*60) + ') scale(.7)" d="M0 -8l2 4 3-1-1 4 3 1-4 3v3h-2v-3l-4-3 3-1-1-4 3 1z" fill="' + (i%2 ? '#d93a35' : '#f28c28') + '"/>'; } $('#lv').innerHTML = s; },
+    off(u){ return {dx:0, dy:Math.sin(u*12)*3, r:Math.sin(u*14)*8}; }},
+  balloon:{cap:'熱氣球一顆一顆升起來了！', say:'熱氣球：借過借過～', follow:true,
+    setup(){ fx.innerHTML = '<g id="bl"></g>'; },
+    step(u, p){ const bl = [[-60,'#d93a35',14],[45,'#ffcf5a',11],[90,'#2fa39a',9]]; $('#bl').innerHTML = bl.map(([dx, c, r], i) => '<g transform="translate(' + (p.x + dx) + ' ' + (p.y + 70 - u*150 - i*12) + ')"><ellipse ry="' + (r*1.15) + '" rx="' + r + '" fill="' + c + '"/><path d="M' + (-r*.5) + ' ' + (r*.9) + 'L-3 ' + (r*1.6) + 'H3L' + (r*.5) + ' ' + (r*.9) + '" fill="' + c + '"/><rect x="-3" y="' + (r*1.7) + '" width="6" height="5" fill="#6b4a33"/></g>').join(''); },
+    off(u){ return {dx:0, dy:-Math.sin(u*Math.PI)*10, r:0}; }},
+  sand:{cap:'沙塵暴來了！', say:'紙飛機：我變成牛皮紙色了……', follow:true,
+    setup(){ fx.innerHTML = '<g id="sd" fill="#e3b35f"></g>'; plane.querySelector('path').setAttribute('fill', '#f1d9a8'); },
+    step(u, p){ let s = ''; for(let i=0;i<26;i++){ const a = u*9 + i*.9, r = 20 + (i*7)%50; s += '<circle cx="' + (p.x + Math.cos(a)*r) + '" cy="' + (p.y + Math.sin(a*1.3)*r*.5) + '" r="' + (1 + i%3) + '" opacity=".75"/>'; } $('#sd').innerHTML = s; },
+    off(u){ return {dx:Math.sin(u*60)*3, dy:Math.cos(u*50)*3, r:Math.sin(u*40)*10}; }},
+  baguette:{cap:'一根法國麵包從底下飛上來！', say:'紙飛機：差點被麵包打到！', follow:true,
+    setup(){ fx.innerHTML = '<g id="bgt"><rect x="-24" y="-4.5" width="48" height="9" rx="4.5" fill="#e0a44a"/><path d="M-13 -3l3 6M-3 -3l3 6M7 -3l3 6" stroke="#b97a2a" stroke-width="1.6"/></g>'; },
+    step(u, p){ $('#bgt').setAttribute('transform', 'translate(' + (p.x - 50 + 100*u) + ' ' + (p.y + 80 - 170*u) + ') rotate(' + (-40 + 160*u) + ')'); },
+    off(u){ return u > .4 && u < .6 ? {dx:0, dy:-14*Math.sin((u-.4)/.2*Math.PI), r:-25*Math.sin((u-.4)/.2*Math.PI)} : NO; }},
+  mirror:{cap:'飛過天空之鏡上空……', say:'紙飛機：鏡子裡有另一個我！', follow:true,
+    setup(){ fx.innerHTML = '<path id="ml" stroke="#bfe6ff" stroke-width="2.4" opacity=".7"/><g id="mir" opacity=".4"><path d="M-14 -9L18 0L-14 9L-7 0Z" fill="#fff"/></g>'; },
+    step(u, p){ $('#ml').setAttribute('d', 'M' + (p.x - 46) + ' ' + (p.y + 22) + 'H' + (p.x + 46)); $('#mir').setAttribute('transform', 'translate(' + p.x + ' ' + (p.y + 44) + ') scale(1.5 -1.5)'); },
+    off(){ return NO; }},
+  toucan:{cap:'一隻巨嘴鳥飛過來了！', say:'巨嘴鳥：要不要一起跳森巴？', follow:true,
+    setup(){ fx.innerHTML = '<g id="tc"><ellipse rx="9" ry="6" fill="#222"/><circle cx="7" cy="-3" r="4.4" fill="#222"/><path d="M6 -1.4a3 3 0 0 1 3 -3.4v5z" fill="#fff"/><path d="M10 -5Q24 -6 24 -1Q18 1 10 0Z" fill="#ff9a2e"/><circle cx="8.4" cy="-4.4" r=".9" fill="#5fd0ff"/><path id="tw" d="M-4 -4l-6 -9 8 5z" fill="#333"/></g>'; },
+    step(u, p){ $('#tc').setAttribute('transform', 'translate(' + (p.x - 46) + ' ' + (p.y + 14 + Math.sin(u*30)*5) + ')'); },
+    off(u){ return {dx:Math.sin(u*25)*4, dy:0, r:Math.sin(u*25)*10}; }},
+  condor:{cap:'安地斯神鷹在旁邊滑翔！', say:'神鷹：抓穩了，我帶你一段！', follow:true,
+    setup(){ fx.innerHTML = '<g id="cd"><path d="M-30 -2Q-14 -12 0 0Q14 -12 30 -2Q14 -6 0 4Q-14 -6 -30 -2Z" fill="#2a2a2a"/><path d="M-4 -1h8" stroke="#fff" stroke-width="3"/><circle cx="0" cy="-4" r="3" fill="#c9786a"/></g>'; },
+    step(u, p){ $('#cd').setAttribute('transform', 'translate(' + (p.x + 10) + ' ' + (p.y - 24) + ')'); },
+    off(u){ return {dx:0, dy:-10*Math.sin(u*Math.PI), r:0}; }},
+  cocoa:{cap:'飛過迦納的可可園……', say:'紙飛機：聞起來像巧克力，好想吃。', follow:true,
+    setup(){ fx.innerHTML = '<g id="drops" fill="#6b3a1e"></g>'; },
+    step(u, p){ let s = ''; for(let i=0;i<4;i++){ const k = (u*2.5 + i*.25) % 1; s += '<ellipse cx="' + (p.x - 30 + i*20) + '" cy="' + (p.y + 40 - k*70) + '" rx="4" ry="6" fill="#c9784a" opacity="' + (1 - k) + '"/>'; } $('#drops').innerHTML = s; },
+    off(u){ return {dx:0, dy:Math.sin(u*Math.PI)*5, r:0}; }},
+  pizza:{cap:'一片披薩從底下飛上來！', say:'紙飛機：差點被起司黏住！', follow:true,
+    setup(){ fx.innerHTML = '<g id="pz"><path d="M0 -14L14 14H-14Z" fill="#ffcf5a"/><path d="M-14 14H14" stroke="#c98a4b" stroke-width="4" stroke-linecap="round"/><circle cx="-3" cy="6" r="2.4" fill="#d93a35"/><circle cx="4" cy="2" r="2.2" fill="#d93a35"/><circle cx="0" cy="-5" r="1.8" fill="#d93a35"/></g>'; },
+    step(u, p){ $('#pz').setAttribute('transform', 'translate(' + (p.x - 50 + 100*u) + ' ' + (p.y + 80 - 170*u) + ') rotate(' + (-40 + 200*u) + ')'); },
+    off(u){ return u > .4 && u < .6 ? {dx:0, dy:-14*Math.sin((u-.4)/.2*Math.PI), r:-25*Math.sin((u-.4)/.2*Math.PI)} : NO; }},
+  puffin:{cap:'一隻海鸚飛過來帶路！', say:'海鸚：北極？我知道捷徑，跟我來！', follow:true,
+    setup(){ fx.innerHTML = '<g id="pf"><ellipse rx="7" ry="5" fill="#222"/><ellipse cx="2" cy="1" rx="4.4" ry="3.4" fill="#fff"/><circle cx="6" cy="-3" r="3.4" fill="#222"/><circle cx="6.6" cy="-3.2" r="1.6" fill="#fff"/><path d="M9 -4l5 1.4-5 1.6z" fill="#f28c28"/><path d="M-2 -3l-5 -8 7 4z" fill="#333"/></g>'; },
+    step(u, p){ $('#pf').setAttribute('transform', 'translate(' + (p.x + 40) + ' ' + (p.y + 4 + Math.sin(u*28)*4) + ')'); },
+    off(){ return NO; }},
+  choco:{cap:'飛過巧克力工廠上空……', say:'紙飛機：我沾到巧克力了，好香。', follow:true,
+    setup(){ fx.innerHTML = '<g id="drops" fill="#6b3a1e"></g>'; },
+    step(u, p){ let s = ''; for(let i=0;i<5;i++){ const k = (u*3 + i*.2) % 1; s += '<path d="M' + (p.x - 12 + i*6) + ' ' + (p.y + 6 + k*30) + 'q-3 5 0 7q3 -2 0 -7z" opacity="' + (1 - k) + '"/>'; } $('#drops').innerHTML = s; },
+    off(u){ return {dx:0, dy:Math.sin(u*Math.PI)*6, r:Math.sin(u*20)*5}; }}
+});
+Object.assign(EVENTS, {
+  lemur: anch([630,276], '狐猴豎起尾巴！', '狐猴：帶我一起去北極啦！', '<g transform="translate(630 300)"><path d="M6 4Q26 0 22 -26" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/><path d="M6 4Q26 0 22 -26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="4 4" stroke-dashoffset="4"/><ellipse rx="7" ry="9" fill="#9aa0a6"/><circle cy="-12" r="6" fill="#9aa0a6"/><ellipse cy="-9.6" rx="3" ry="2" fill="#fff"/><circle cx="-2.4" cy="-13.4" r="1.7" fill="#ffcf5a"/><circle cx="2.4" cy="-13.4" r="1.7" fill="#ffcf5a"/><circle cx="-2.4" cy="-13.4" r=".7" fill="#222"/><circle cx="2.4" cy="-13.4" r=".7" fill="#222"/></g>'),
+  giraffe: anch([566,250], '長頸鹿探出頭來！', '長頸鹿：我幫你看前面有沒有亂流！', '<g transform="translate(566 300)"><rect x="-8" y="-4" width="16" height="12" rx="3" fill="#e8b04a"/><rect x="-2" y="-34" width="5" height="32" fill="#e8b04a"/><ellipse cx="3" cy="-36" rx="6" ry="3.5" fill="#e8b04a"/><g fill="#a8692e"><circle cx="-3" cy="2" r="1.5"/><circle cx="3" cy="-1" r="1.4"/><circle cx=".5" cy="-16" r="1.2"/><circle cx="1" cy="-26" r="1.2"/></g><circle cx="5" cy="-37" r=".9" fill="#222"/><path d="M-1 -39v-4M2 -39v-4" stroke="#a8692e" stroke-width="1.2"/><rect x="-7" y="8" width="2.4" height="7" fill="#e8b04a"/><rect x="4.6" y="8" width="2.4" height="7" fill="#e8b04a"/></g>'),
+  camel: anch([522,160], '撒哈拉的駱駝抬頭看你。', '駱駝：北極？往北一直走就對了。', '<g transform="translate(522 182)"><path d="M-14 4q2-14 10-12q4-8 10 0q6-2 6 6l6-10 4 2-6 14z" fill="#c98a4b"/><rect x="-12" y="4" width="2.4" height="10" fill="#c98a4b"/><rect x="6" y="4" width="2.4" height="10" fill="#c98a4b"/><circle cx="18.4" cy="-5" r=".8" fill="#222"/></g>'),
+  kiwi: anch([944,330], '紐西蘭的奇異鳥在路邊！', '奇異鳥：我不會飛，幫我跟聖誕老人問好！', '<g transform="translate(944 352)"><ellipse rx="9" ry="7" fill="#7a5a3f"/><circle cx="8" cy="-4" r="3.6" fill="#7a5a3f"/><path d="M11 -4l10 3" stroke="#d9b38c" stroke-width="1.6"/><circle cx="9" cy="-5" r=".9" fill="#222"/><path d="M-3 6v4M3 6v4" stroke="#d9b38c" stroke-width="1.4"/></g>'),
+  dolphin: anch([586,126], '愛琴海的海豚跳起來了！', '海豚：跳起來幫你推一把！', '<g transform="translate(586 150)"><path d="M-14 4Q-4 -14 12 -4Q6 -2 4 2Q-4 -4 -14 4Z" fill="#5f8fb0"/><path d="M-2 -8l3 -6 2 6z" fill="#5f8fb0"/><circle cx="8" cy="-5" r=".9" fill="#222"/><path d="M-20 10q6-4 12 0t12 0" stroke="#bfe6ff" stroke-width="2" fill="none"/></g>', lift),
+  geyser: anch([470,34], '冰島的間歇泉噴發了！', '間歇泉：噗——送你一程！', '<g transform="translate(436 66)"><path d="M-4 0Q-8 -24 0 -44Q8 -24 4 0Z" fill="#dff4ff"><animate attributeName="opacity" values=".4;.95;.4" dur=".8s" repeatCount="indefinite"/></path><ellipse cy="1" rx="8" ry="2.4" fill="#9ab"/></g>', lift)
+});
+let VB = [0,0,1000,500];
+const POLE = [66.50, 25.73];
+function kmFrom(o){
+  const r = Math.PI / 180, [a1, b1] = o.ll, [a2, b2] = POLE;
+  const s = Math.sin((a2-a1)*r/2)**2 + Math.cos(a1*r)*Math.cos(a2*r)*Math.sin((b2-b1)*r/2)**2;
+  return Math.round(2 * 6371 * Math.asin(Math.sqrt(s)) / 10) * 10;
+}
+function drawMarks(cur){
+  $('#marks').innerHTML = Object.entries(ORIGINS).map(([k, o]) => '<g class="mk" transform="translate(' + o.at[0] + ' ' + (o.at[1] + (k === 'aq' ? 2 : 0)) + ') scale(' + (o === cur ? 1.9 : 1.3) + ')"' + (o === cur ? '' : ' opacity=".85"') + '>' + MARKS[k] + '</g>').join('');
+}
+function setRoute(o){
+  const [x0, y0] = o.at, x1 = 575, y1 = 62, dist = Math.hypot(x1 - x0, y1 - y0);
+  const d = 'M' + x0 + ' ' + y0 + ' Q' + ((x0 + x1)/2) + ' ' + Math.max(-60, Math.min(y0, y1) - Math.max(100, .45*dist)) + ' ' + x1 + ' ' + y1;
+  route.setAttribute('d', d); trail.setAttribute('d', d); L = route.getTotalLength();
+  $('#origin').setAttribute('transform', 'translate(' + x0 + ' ' + y0 + ')');
+  $('#origin text').setAttribute('y', y0 > 440 ? -34 : 34);
+  drawMarks(o);
+}
+function fitMap(o){
+  if($('#stage').clientWidth >= 640){ VB = [0,0,1000,500]; }
+  else {
+    const xs = [o.at[0], 575], ys = [o.at[1], 62];
+    for(let i=0;i<=10;i++){ const q = route.getPointAtLength(L*i/10); xs.push(q.x); ys.push(q.y); }
+    o.ev.forEach(k => { const a = EVENTS[k].at; if(a){ xs.push(a[0]); ys.push(a[1] + 20); } });
+    const x0 = Math.min(...xs) - 70, x1 = Math.max(...xs) + 70, y0 = Math.min(...ys) - 20, y1 = Math.max(...ys) + 50 + (o.at[1] > 400 ? 60 : 0);
+    VB = [x0, y0, Math.max(300, x1 - x0), Math.max(200, y1 - y0)];
+  }
+  $('#mapSvg').setAttribute('viewBox', VB.join(' '));
+}
+function fly(){
+  const o = st.from; setRoute(o); fitMap(o);
+  plane.querySelector('path').setAttribute('fill', '#fff');
+  trail.style.strokeDasharray = L; trail.style.strokeDashoffset = L;
+  $('#elves').setAttribute('display','none'); bubble(''); fx.innerHTML = '';
+  const ev = EVENTS[pick(o.ev)], E0 = .38, E1 = .64;
+  const T = reduce ? 700 : 6200, t0 = performance.now(); let ang = -60, stage = 0;
+  $('#cap').textContent = o.start;
+  const f = now => {
+    const t = Math.min(1, (now - t0) / T);
+    const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2, l = e * L;
+    const p = route.getPointAtLength(l), q = route.getPointAtLength(Math.min(L, l + 2));
+    if(q.x !== p.x || q.y !== p.y) ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+    let o = NO;
+    if(!reduce && t >= E0 && t <= E1){
+      const u = (t - E0) / (E1 - E0);
+      if(stage < 2){ stage = 2; ev.setup(); $('#cap').textContent = ev.cap; if(ev.sfx) ev.sfx(); else blip(); if(ev.at) bubble(ev.say, ev.at[0], ev.at[1]); }
+      ev.step(u, p); o = ev.off(u);
+      if(ev.follow) bubble(ev.say, p.x + o.dx, p.y + o.dy);
+    } else if(t > E1 && stage === 2){ stage = 3; fx.innerHTML = ''; bubble(''); }
+    if(t > .14 && stage === 0){ stage = 1; $('#cap').textContent = st.from.mid; }
+    if(t > .74 && stage === 3){ stage = 4; $('#cap').textContent = st.from.late; }
+    plane.setAttribute('transform', 'translate(' + (p.x + o.dx) + ' ' + (p.y + o.dy) + ') rotate(' + (ang + o.r) + ') scale(1.5)');
+    trail.style.strokeDashoffset = L - l;
+    if(t < 1) requestAnimationFrame(f);
+    else {
+      fx.innerHTML = ''; ding();
+      $('#cap').textContent = '抵達北極聖誕老人村！';
+      $('#elves').setAttribute('display','inline'); $('#glow').setAttribute('r', 28);
+      bubble('精靈們：信來了信來了！', 575, 40);
+      setTimeout(santa, reduce ? 300 : 1700);
+    }
+  };
+  requestAnimationFrame(f);
+}
+
+/* ---------- santa ---------- */
+function santa(){
+  $('#glow').setAttribute('r', 18); bubble('');
+  $('#sLetterTxt').textContent = short(st.wish, 7);
+  $('#go').classList.remove('show');
+  show(3); hoho();
+  const txt = 'Ho ho ho！' + (st.name ? st.name + '，' : '') + st.from.hi + '\n' + st.verdict + '\n' + st.santa + '\n' + st.ps;
+  const el = $('#santaTxt'); el.textContent = ''; el.style.whiteSpace = 'pre-line'; let i = 0;
+  const id = setInterval(() => {
+    el.textContent = txt.slice(0, ++i);
+    if(i % 3 === 0) tone(520 + Math.random()*240, 0, .04, 'square', .015);
+    if(i >= txt.length){ clearInterval(id); $('#go').classList.add('show'); $('#go').focus({preventScroll:true}); }
+  }, reduce ? 8 : 50);
+}
+
+/* ---------- courier run ---------- */
+const deerSvg = $('#deer');
+function dress(c, id){
+  deerSvg.querySelectorAll('.fur').forEach(n => { n.setAttribute('fill', c.fur); n.setAttribute('stroke', c.edge || 'none'); n.setAttribute('stroke-width', c.edge ? 2 : 0); });
+  deerSvg.querySelectorAll('.fur2').forEach(n => n.setAttribute('fill', c.fur2));
+  deerSvg.querySelectorAll('.limb').forEach(n => n.setAttribute('fill', c.limb));
+  deerSvg.querySelectorAll('.furS').forEach(n => n.setAttribute('stroke', c.fur));
+  ['deer','roo','snow','elf','santa'].forEach(k => deerSvg.querySelectorAll('.x-' + k).forEach(n => n.setAttribute('display', 'none')));
+  deerSvg.querySelectorAll('.x-' + id).forEach(n => n.setAttribute('display', 'inline'));
+}
+dress(COURIERS.deer, 'deer');
+$('#go').addEventListener('click', () => {
+  if(!$('#sSanta').classList.contains('on') || !$('#go').classList.contains('show')) return;
+  $('#go').classList.remove('show');
+  A(); hoho();
+  dress(st.cour, st.cid);
+  const img = $('#signImg');
+  if(st.doodle){
+    img.setAttribute('href', st.doodle); img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', st.doodle); img.setAttribute('display', 'inline');
+    $('#signEmoji').setAttribute('display', 'none'); $('#signText').setAttribute('display', 'none');
+  } else {
+    img.setAttribute('display', 'none'); $('#signEmoji').setAttribute('display', 'inline'); $('#signText').setAttribute('display', 'inline');
+    $('#signEmoji').textContent = st.emo.join(' ');
+    $('#signText').textContent = short(st.wish, 12);
+  }
+  $('#say').textContent = st.cour.intro;
+  const wrap = $('#deerWrap');
+  deerSvg.classList.remove('flex'); deerSvg.classList.add('running');
+  wrap.style.bottom = '50%'; wrap.style.transform = 'translateX(-50%) scale(.07)';
+  show(4);
+  const T = reduce ? 600 : 3800, t0 = performance.now(); let lastStep = 0, lastTick = -1;
+  const nm = st.cour.name, km = st.km.toLocaleString('en-US');
+  $('#kmPole').textContent = km + ' km';
+  const TICK = [nm + '從北極出發，目標 ' + km + ' 公里外的你家！' + (st.cid === 'santa' ? '（全場起立）' : ''), pick(['路邊的精靈在喊加油！','一隻松鼠被嚇到掉了松果。','超越了一台慢吞吞的雪橇！'].concat(st.cid === 'snow' ? ['路邊的雪人以為看到了親戚。'] : ['雪人在路邊揮手致意。'])), pick(['心跳 180，還在加速！','差點滑倒，但核心很穩。','邊跑邊做二頭彎舉，帥。','你家的燈已經看得到了！']), '最後 100 公尺！準備簽收！'];
+  $('#ticker').hidden = false;
+  st.hug = false; let missUntil = 0;
+  const hug = $('#hug'); hug.hidden = false; hug.disabled = false; hug.className = 'hug'; hug.textContent = '抱抱！';
+  hug.onclick = () => {
+    if(st.hug || hug.disabled) return;
+    const t = (performance.now() - t0) / T;
+    if(t >= .68){ st.hug = true; hug.className = 'hug done'; hug.textContent = '抱到了！'; hug.disabled = true; [784,988,1175].forEach((f, i) => tone(f, i*.09, .3, 'sine', .12)); }
+    else { missUntil = performance.now() + 700; hug.className = 'hug miss'; hug.textContent = '太早了，還很遠～'; tone(220, 0, .15, 'triangle', .08); }
+  };
+  const f = now => {
+    const t = Math.min(1, (now - t0) / T), e = t * t;
+    if(!st.hug && now > missUntil){ const rd = t >= .68; hug.className = 'hug' + (rd ? ' ready' : ''); hug.textContent = rd ? '就是現在！抱抱！' : '抱抱！'; }
+    wrap.style.bottom = (50 - 48 * e) + '%';
+    wrap.style.transform = 'translateX(-50%) scale(' + (.07 + .93 * e) + ')';
+    if(now - lastStep > 300){ lastStep = now; thump(); }
+    canes(now / 1000);
+    const li = Math.min(TICK.length - 1, Math.floor(t * TICK.length));
+    if(li !== lastTick){ lastTick = li; $('#ticker').textContent = TICK[li]; }
+    if(t < 1) requestAnimationFrame(f); else arrive();
+  };
+  requestAnimationFrame(f);
+});
+function layoutRun(){
+  const W = $('#stage').clientWidth, H = $('#stage').clientHeight; if(!W || !H) return;
+  const k = Math.max(W/800, H/500), vw = W/k, vh = H/k, x0 = 400 - vw/2, x1 = 400 + vw/2, y1 = 250 + vh/2;
+  const s = Math.max(.55, Math.min(1, vw/700)), sb = Math.max(.9, Math.min(1.15, vw/640));
+  const T = (id, x, y, sc) => $(id).setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
+  T('#decL', x0 + 14*s, 214 + 30*(1-s), s);
+  T('#decR', x1 - (vw > 500 ? 150 : 74)*s, vw > 500 ? 318 : 332, s);
+  T('#decBL', x0 + 80*s, y1 - 18, s);
+  T('#decBR', x1 - 50*sb, y1 - 10, sb);
+}
+layoutRun();
+try{ new ResizeObserver(layoutRun).observe($('#stage')); }catch(e){ addEventListener('resize', layoutRun); }
+function canes(sec){
+  let s = '';
+  for(let i=0;i<5;i++){
+    const k = ((sec * .55) + i / 5) % 1, q = k * k;
+    for(const side of [-1, 1]){
+      const x = 400 + side * (16 + 300 * q), y = 252 + 260 * q, sc = .15 + 1.6 * q;
+      s += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(' + (sc * side * -1).toFixed(3) + ' ' + sc.toFixed(3) + ')" opacity="' + Math.min(1, k * 4).toFixed(2) + '"><path d="M0 0V-34Q0 -44 -8 -44T-16 -36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M0 0V-34Q0 -44 -8 -44T-16 -36" fill="none" stroke="#d93a35" stroke-width="6" stroke-linecap="round" stroke-dasharray="5 5"/></g>';
+    }
+  }
+  $('#canes').innerHTML = s;
+}
+canes(0);
+function burst(){
+  const sc = $('#sRun'); sc.querySelectorAll('.pop').forEach(n => n.remove());
+  if(reduce) return;
+  const pool = st.cat.e.concat(st.hug ? ['❤️','💕','💖','🤗'] : ['✨','🎉','❄️']).concat(st.special === 'zero' ? ['💪','🍀'] : []);
+  let html = '';
+  for(let i=0;i<22;i++){
+    const x = 50 + (Math.random()*80 - 40), dx = (Math.random()*2 - 1) * 260, up = 140 + Math.random()*220, s = 22 + Math.random()*26;
+    html += '<span class="pop" style="left:' + x + '%;font-size:' + s + 'px;--dx:' + dx + 'px;--up:' + (-up) + 'px;animation-delay:' + (Math.random()*.35) + 's">' + pick(pool) + '</span>';
+  }
+  sc.insertAdjacentHTML('beforeend', html);
+}
+function arrive(){
+  $('#ticker').hidden = true;
+  setTimeout(() => { $('#hug').hidden = true; }, st.hug ? 900 : 0);
+  if(st.hug){ try{ const dex = JSON.parse(localStorage.getItem('xmas-hugs') || '[]'); if(!dex.includes(st.cid)) dex.push(st.cid); localStorage.setItem('xmas-hugs', JSON.stringify(dex)); st.dex = dex; }catch(e){ st.dex = [st.cid]; } }
+  deerSvg.classList.remove('running'); void deerSvg.offsetWidth; deerSvg.classList.add('flex');
+  fanfare(); burst();
+  const hugLine = st.special === 'max' ? '（被你抱得緊緊的）100% 乖寶寶的擁抱，果然不一樣。謝謝你。' : st.special === 'zero' ? '（被你抱得緊緊的）明年加油禮包收好，我們一起加油！' : '（被你抱得緊緊的）謝謝你，這一年辛苦了。';
+  $('#say').textContent = st.cour.name + '：「' + (st.hug ? hugLine : st.line) + '」';
+  if(st.hug) toast('獲得「愛的大抱抱」×1！');
+  $('#rWish').textContent = st.wish + (st.doodle ? '（附塗鴉一張）' : '');
+  $('#rScore').textContent = st.score + '%（稱號：' + st.title + '）';
+  $('#rSanta').textContent = st.santa; $('#rPs').textContent = st.ps;
+  $('#rCourier').textContent = st.cour.name + (st.cid === 'santa' ? '（親自出馬）' : st.cid !== 'deer' && !st.cat.courier ? '（麋鹿今天請假）' : '');
+  $('#rGift').textContent = st.gift + ' ' + st.emo.join('') + (st.special === 'zero' ? '，外加一個「明年加油禮包」💪' : '');
+  const NM = {deer:'麋鹿', roo:'袋鼠', snow:'雪人', elf:'精靈', santa:'聖誕老人'};
+  $('#rHug').textContent = st.hug ? '你給了' + st.cour.name + '一個愛的大抱抱 ❤，抱抱圖鑑 ' + (st.dex || []).length + '/5：' + (st.dex || []).map(k => NM[k]).join('、') : '下次快遞衝過來的時候，在最後一刻按「抱抱！」試試看。';
+  const r = $('#result'); r.hidden = false;
+  setTimeout(() => r.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'}), 700);
+  busy = false;
+}
+
+/* ---------- share card ---------- */
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r); c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath(); }
+function wrapText(c, text, x, y, maxW, lh, maxLines){
+  const lines = []; let line = '';
+  for(const ch of text){ const t = line + ch; if(c.measureText(t).width > maxW && line){ lines.push(line); line = ch; } else line = t; }
+  if(line) lines.push(line);
+  const out = lines.slice(0, maxLines);
+  if(lines.length > maxLines) out[maxLines-1] = out[maxLines-1].slice(0, -1) + '…';
+  out.forEach((l, i) => c.fillText(l, x, y + i*lh));
+  return y + out.length * lh;
+}
+function courierImage(){
+  return new Promise(res => {
+    try{
+      const cl = deerSvg.cloneNode(true);
+      cl.querySelectorAll('.spark').forEach(n => n.remove());
+      cl.removeAttribute('class'); cl.setAttribute('width', 600); cl.setAttribute('height', 760);
+      const im = new Image();
+      im.onload = () => res(im); im.onerror = () => res(null);
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl));
+    }catch(e){ res(null); }
+  });
+}
+function holly(x, cx, cy, s){
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  x.fillStyle = '#2f7a55';
+  for(const a of [-.55, .55]){ x.save(); x.rotate(a); x.beginPath(); x.ellipse(a < 0 ? -20 : 20, 0, 22, 9, 0, 0, Math.PI*2); x.fill(); x.restore(); }
+  x.fillStyle = '#d93a35'; [[-5,4],[5,4],[0,-4]].forEach(([bx, by]) => { x.beginPath(); x.arc(bx, by, 6.5, 0, Math.PI*2); x.fill(); });
+  x.restore();
+}
+function cardTree(x, cx, by, s){
+  x.save(); x.translate(cx, by); x.scale(s, s);
+  x.fillStyle = '#6b4a33'; x.fillRect(-8, -16, 16, 18);
+  x.fillStyle = '#1f5a44';
+  [[0,-150,48,-90],[0,-110,62,-50],[0,-70,76,-12]].forEach(([tx, ty, w, b]) => { x.beginPath(); x.moveTo(tx, ty); x.lineTo(w, b); x.lineTo(-w, b); x.closePath(); x.fill(); });
+  const cols = ['#ffcf5a','#d93a35','#8ec5ff','#7fd1ae'];
+  [[-18,-100],[20,-80],[-30,-52],[28,-36],[-8,-30],[40,-18],[-46,-18]].forEach(([lx, ly], i) => { x.fillStyle = cols[i%4]; x.beginPath(); x.arc(lx, ly, 6, 0, Math.PI*2); x.fill(); });
+  x.fillStyle = '#ffcf5a'; x.beginPath();
+  for(let i=0;i<10;i++){ const r = i%2 ? 7 : 16, a = -Math.PI/2 + i*Math.PI/5; x.lineTo(Math.cos(a)*r, -156 + Math.sin(a)*r); }
+  x.closePath(); x.fill(); x.restore();
+}
+function splitLines(c, text, maxW, maxLines){
+  const lines = []; let line = '';
+  for(const ch of text){ const t = line + ch; if(c.measureText(t).width > maxW && line){ lines.push(line); line = ch; } else line = t; }
+  if(line) lines.push(line);
+  for(let i=1;i<lines.length;i++){ while(/^[。，、！？；：」』）…]/.test(lines[i])){ lines[i-1] += lines[i][0]; lines[i] = lines[i].slice(1); } }
+  for(let i=lines.length-1;i>=0;i--) if(!lines[i]) lines.splice(i, 1);
+  const out = lines.slice(0, maxLines);
+  if(lines.length > maxLines) out[maxLines-1] = out[maxLines-1].slice(0, -1) + '…';
+  return out;
+}
+const addRR = (c, x, y, w, h, r) => { c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r); c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath(); };
+const within = (p, ms, v) => Promise.race([p, new Promise(r => setTimeout(() => r(v), ms))]);
+async function makeCard(safe){
+  const W = 1080, H = 1620, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), F = '"Chiron GoRound TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  try{ await within(document.fonts.ready, 1500); }catch(e){}
+  const km = (st.km || 0).toLocaleString('en-US');
+  /* ---- measure ---- */
+  x.font = '900 58px ' + F; const wishL = splitLines(x, st.wish, 600, 3);
+  const yW = 500 + 72 * (wishL.length - 1);
+  const dv = Math.max(yW + 70, 636), top = dv + 30;
+  x.font = '700 36px ' + F; const repL = splitLines(x, '「' + st.santa + '」', 450, wishL.length >= 3 ? 3 : 5);
+  x.font = '700 26px ' + F; const psL = splitLines(x, st.ps, 450, 2);
+  x.font = '700 24px ' + F; const vL = splitLines(x, verdict(st.score), 450, 2);
+  x.font = '700 28px ' + F; const giftL = splitLines(x, '扛來了：' + st.gift + ' ' + st.emo.join('') + (st.special === 'zero' ? '＋明年加油禮包' : ''), 460, 2).concat(st.hug ? ['附贈：愛的大抱抱 ❤'] : []);
+  const yLab = top + 34, yRep = yLab + 54, yPs = yRep + 52 * (repL.length - 1) + 46, yScoreLab = yPs + 34 * (psL.length - 1) + 60, yBar = yScoreLab + 18, yPct = yBar + 86, yTitle = yPct + 50, yVerd = yTitle + 40, yCour = yVerd + 30 * (vL.length - 1) + 54, yGift = yCour + 46;
+  const leftBottom = yGift + 40 * (giftL.length - 1) + 20;
+  const IW = 410, IH = 520, imgBottom = top + IH;
+  const PX = 56, PY = 256, PB = Math.max(leftBottom, imgBottom) + 46, PH = PB - PY;
+  /* ---- night sky ---- */
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#17465a'); g.addColorStop(1, '#0b2130');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,255,255,.75)';
+  for(let i=0;i<110;i++){ x.beginPath(); x.arc(Math.random()*W, Math.random()*H, Math.random()*3+1, 0, Math.PI*2); x.fill(); }
+  x.strokeStyle = '#2a4a3a'; x.lineWidth = 4; x.beginPath(); x.moveTo(0, 26);
+  for(let i=0;i<4;i++) x.quadraticCurveTo(i*270 + 135, 86, (i+1)*270, 26);
+  x.stroke();
+  const bulb = ['#ffcf5a','#d93a35','#7fd1ae','#8ec5ff'];
+  for(let j=0;j<24;j++){
+    const seg = Math.floor(j/6), u = (j%6 + .5)/6, p0 = seg*270, p1 = p0 + 270, cxp = p0 + 135;
+    const bx = (1-u)*(1-u)*p0 + 2*u*(1-u)*cxp + u*u*p1, by = (1-u)*(1-u)*26 + 2*u*(1-u)*86 + u*u*26;
+    x.save(); x.shadowColor = bulb[j%4]; x.shadowBlur = 18; x.fillStyle = bulb[j%4]; x.beginPath(); x.ellipse(bx, by + 12, 8, 11, 0, 0, Math.PI*2); x.fill(); x.restore();
+  }
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '900 68px ' + F; x.fillText('北極郵局：使命必達', W/2, 168);
+  x.globalAlpha = .85; x.font = '700 30px ' + F; x.fillText('2026 年末聖誕限定 · 從' + st.from.name + '寄出', W/2, 218); x.globalAlpha = 1; x.textAlign = 'left';
+  /* ---- snowy village (behind the letter's lower edge) ---- */
+  const VT = PB - 70, VH = H - VT;
+  x.fillStyle = '#cfdde6'; x.beginPath(); x.moveTo(0, VT + 40); x.quadraticCurveTo(300, VT - 10, 560, VT + 36); x.quadraticCurveTo(820, VT + 80, 1080, VT + 20); x.lineTo(1080, H); x.lineTo(0, H); x.closePath(); x.fill();
+  const GT = VT + Math.max(110, VH * .42);
+  x.fillStyle = '#f6f9fb'; x.beginPath(); x.moveTo(0, GT); x.quadraticCurveTo(540, GT - 46, 1080, GT + 8); x.lineTo(1080, H); x.lineTo(0, H); x.closePath(); x.fill();
+  const ts = Math.max(.75, Math.min(1.25, VH / 360));
+  cardTree(x, 66, GT + 70*ts, ts); cardTree(x, 168, GT + 46*ts, ts*.72); cardTree(x, 1030, GT + 70*ts, ts*.9); cardTree(x, 940, GT + 20*ts, ts*.6);
+  x.save(); x.translate(250, GT - 66*ts); x.scale(ts, ts);
+  x.fillStyle = '#8d5a3a'; x.fillRect(0, 20, 110, 66);
+  x.fillStyle = '#d93a35'; x.beginPath(); x.moveTo(-12, 24); x.lineTo(55, -22); x.lineTo(122, 24); x.closePath(); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-12, 24); x.lineTo(55, -22); x.lineTo(122, 24); x.lineTo(122, 32); x.quadraticCurveTo(55, 14, -12, 32); x.closePath(); x.fill();
+  x.fillStyle = '#ffd86b'; x.fillRect(14, 40, 24, 20); x.fillRect(72, 40, 24, 20);
+  x.fillStyle = '#5a3824'; x.fillRect(45, 52, 20, 34);
+  x.fillStyle = '#6b4a33'; x.fillRect(80, -20, 14, 26);
+  x.fillStyle = 'rgba(255,255,255,.75)'; [[87,-36,9],[96,-56,12],[88,-80,15]].forEach(([sx, sy, r]) => { x.beginPath(); x.arc(sx, sy, r, 0, Math.PI*2); x.fill(); });
+  x.restore();
+  x.save(); x.translate(470, GT + 24*ts); x.scale(ts, ts);
+  x.fillStyle = '#fff'; x.strokeStyle = '#cfdde6'; x.lineWidth = 2;
+  x.beginPath(); x.arc(0, 0, 30, 0, Math.PI*2); x.fill(); x.stroke(); x.beginPath(); x.arc(0, -44, 20, 0, Math.PI*2); x.fill(); x.stroke();
+  x.fillStyle = '#222'; [[-7,-48],[7,-48],[0,-6],[0,8]].forEach(([ex, ey]) => { x.beginPath(); x.arc(ex, ey, 2.6, 0, Math.PI*2); x.fill(); });
+  x.fillRect(-16, -72, 32, 10); x.fillRect(-22, -63, 44, 5);
+  x.fillStyle = '#f28c28'; x.beginPath(); x.moveTo(0, -44); x.lineTo(15, -40); x.lineTo(0, -38); x.closePath(); x.fill();
+  x.fillStyle = '#d93a35'; x.fillRect(-18, -28, 36, 7); x.fillRect(8, -24, 7, 20);
+  x.strokeStyle = '#6b4a33'; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(26, -6); x.lineTo(50, -30); x.stroke(); x.beginPath(); x.moveTo(-26, -6); x.lineTo(-48, -22); x.stroke();
+  x.restore();
+  [[560,'#d93a35'],[600,'#2f8a5f'],[534,'#3b7dd8']].forEach(([gx, gc], i) => { const gy = GT + (30 + i*8)*ts; x.fillStyle = gc; x.fillRect(gx, gy, 34*ts, 28*ts); x.fillStyle = '#ffcf5a'; x.fillRect(gx + 14*ts, gy, 6*ts, 28*ts); x.fillRect(gx, gy + 11*ts, 34*ts, 6*ts); });
+  x.save(); x.translate(810, H - 40); const ss = Math.max(.85, Math.min(1.1, ts));  x.scale(ss, ss);
+  x.fillStyle = '#6b4a33'; x.fillRect(-5, -150, 10, 150);
+  const board = (bx, by, w, dir) => { x.beginPath(); if(dir > 0){ x.moveTo(bx, by); x.lineTo(bx + w, by); x.lineTo(bx + w + 18, by + 23); x.lineTo(bx + w, by + 46); x.lineTo(bx, by + 46); } else { x.moveTo(bx + w, by); x.lineTo(bx, by); x.lineTo(bx - 18, by + 23); x.lineTo(bx, by + 46); x.lineTo(bx + w, by + 46); } x.closePath(); x.fillStyle = '#e8cf9a'; x.fill(); x.strokeStyle = '#8d5a3a'; x.lineWidth = 3; x.stroke(); };
+  board(-120, -146, 230, 1); board(-110, -88, 210, -1);
+  x.textAlign = 'center'; x.font = '900 26px ' + F; x.fillStyle = '#6b4a33'; x.fillText('北極 ' + km + ' km', -5, -114); x.fillStyle = '#d93a35'; x.fillText('你家 0 km', -5, -56);
+  x.restore();
+  x.textAlign = 'center'; x.fillStyle = '#6b4a33'; x.font = '700 24px ' + F; x.fillText('北極郵局 · 快遞不提供退貨 · Ho ho ho', 400, H - 22); x.textAlign = 'left';
+  if(SIG.complete && SIG.naturalWidth){ const sw = 60, sh = sw * SIG.naturalHeight / SIG.naturalWidth; x.save(); x.globalAlpha = .7; x.drawImage(SIG, W - 26 - sw, H - 16 - sh, sw, sh); x.restore(); }
+  /* ---- letter with airmail stripes ---- */
+  x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+  x.fillStyle = '#fffaf0'; x.beginPath(); addRR(x, PX, PY, 968, PH, 30); x.fill(); x.restore();
+  x.save(); x.beginPath(); addRR(x, PX, PY, 968, PH, 30); addRR(x, PX + 18, PY + 18, 968 - 36, PH - 36, 14); x.clip('evenodd');
+  for(let k=-PH, n=0; k<968 + PH; k+=30, n++){ x.fillStyle = n%4 === 0 ? '#d93a35' : n%4 === 2 ? '#2f7a55' : '#fffaf0'; x.beginPath(); x.moveTo(PX + k, PY); x.lineTo(PX + k + 30, PY); x.lineTo(PX + k + 30 - PH, PY + PH); x.lineTo(PX + k - PH, PY + PH); x.closePath(); x.fill(); }
+  x.restore();
+  holly(x, PX + 40, PY + 40, 1.1); holly(x, PX + 968 - 40, PY + PH - 40, 1.1);
+  const sImg = safe ? null : await within(new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 72" width="240" height="288">' + stampInner(st.from) + '</svg>'); }), 3000, null);
+  if(sImg){ x.save(); x.translate(884, 396); x.rotate(.06); x.drawImage(sImg, -80, -96, 160, 192); x.restore(); }
+  x.save(); x.translate(784, 478); x.rotate(-.18); x.globalAlpha = .85; x.strokeStyle = '#d93a35'; x.lineWidth = 5; x.beginPath(); x.arc(0, 0, 66, 0, Math.PI*2); x.stroke();
+  x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 54, 0, Math.PI*2); x.stroke();
+  x.fillStyle = '#d93a35'; x.textAlign = 'center'; x.font = '900 24px ' + F; x.fillText('北極海關', 0, -6); x.font = '700 20px ' + F; x.fillText(stampWord(st.score), 0, 24); x.restore();
+  x.textAlign = 'right'; x.fillStyle = '#8a6a52'; x.font = '700 20px ' + F; x.fillText('追蹤編號 ' + st.no, 966, 578); x.textAlign = 'left';
+  x.fillStyle = '#6b4a33'; x.font = '700 40px ' + F; x.fillText('親愛的聖誕老人：', 112, 362);
+  x.fillStyle = '#8a6a52'; x.font = '700 30px ' + F; x.fillText('我今年想要的是……', 112, 420);
+  x.fillStyle = '#d93a35'; x.font = '900 58px ' + F; wishL.forEach((l, i) => x.fillText(l, 112, 500 + i*72));
+  x.textAlign = 'right'; x.fillStyle = '#6b4a33'; x.font = '700 30px ' + F; x.fillText('—— ' + (st.name || '一位乖小孩') + ' 敬上', 712, yW + 58); x.textAlign = 'left';
+  x.strokeStyle = '#e2c9a6'; x.lineWidth = 3; x.setLineDash([12, 10]); x.beginPath(); x.moveTo(112, dv); x.lineTo(968, dv); x.stroke(); x.setLineDash([]);
+  const im = safe ? null : await within(courierImage(), 3000, null);
+  if(im) x.drawImage(im, 560, top, IW, IH);
+  else { x.font = '200px sans-serif'; x.fillText(st.emo[0] || '🎁', 660, top + 300); }
+  x.fillStyle = '#8a6a52'; x.font = '700 28px ' + F; x.fillText('聖誕老人回覆', 112, yLab);
+  x.fillStyle = '#2a1c14'; x.font = '700 36px ' + F; repL.forEach((l, i) => x.fillText(l, 112, yRep + i*52));
+  x.fillStyle = '#8a6a52'; x.font = '700 26px ' + F; psL.forEach((l, i) => x.fillText(l, 112, yPs + i*34));
+  x.fillStyle = '#8a6a52'; x.font = '700 28px ' + F; x.fillText('乖寶寶指數', 112, yScoreLab);
+  x.fillStyle = '#efe3cf'; rr(x, 112, yBar, 430, 22, 11); x.fill();
+  x.fillStyle = '#d93a35'; rr(x, 112, yBar, Math.max(22, 430 * st.score / 100), 22, 11); x.fill();
+  x.font = '900 68px ' + F; x.fillText(st.score + '%', 112, yPct);
+  x.fillStyle = '#2f6b52'; x.font = '900 32px ' + F; x.fillText('稱號「' + st.title + '」', 112, yTitle);
+  x.fillStyle = '#6b4a33'; x.font = '700 24px ' + F; vL.forEach((l, i) => x.fillText(l, 112, yVerd + i*30));
+  x.fillStyle = '#2a1c14'; x.font = '700 30px ' + F; x.fillText('快遞員：' + st.cour.name, 112, yCour);
+  x.font = '700 28px ' + F; giftL.forEach((l, i) => { x.fillStyle = st.hug && i === giftL.length - 1 ? '#d95b86' : '#2a1c14'; x.fillText(l, 112, yGift + i*40); });
+  return c.toDataURL('image/png');
+}
+$('#cardBtn').addEventListener('click', async () => {
+  const b = $('#cardBtn'); b.disabled = true; b.textContent = '產生中……';
+  let url = null;
+  try{ url = await makeCard(false); }catch(e){}
+  if(!url){ try{ url = await makeCard(true); }catch(e){} }
+  if(url){
+    $('#cardImg').src = url;
+    /* 先把圖片轉成檔案備好，按下分享時才能立刻呼叫系統分享（iPhone 要求在點擊當下呼叫） */
+    cardFile = null;
+    try{
+      const bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+      const f = new File([arr], '北極郵局分享卡.png', {type:'image/png'});
+      if(navigator.share && navigator.canShare && navigator.canShare({files:[f]})) cardFile = f;
+    }catch(e){ cardFile = null; }
+    const can = !!cardFile;
+    $('#mshare').hidden = !can;
+    $('#mfull').className = can ? 'btn ghost' : 'btn';
+    $('#mnote').textContent = can ? '按「分享給朋友／存到相簿」可以直接傳到 LINE、IG，iPhone 選「儲存影像」就會存進相簿。' : '長按沒有出現「儲存」？在 LINE、IG 等 App 裡開啟時常會這樣，可以改用 Safari 或 Chrome 開啟，或按「全螢幕」後直接截圖。';
+    $('#modal').hidden = false; (can ? $('#mshare') : $('#mclose')).focus();
+  }
+  else toast('分享卡產生失敗，請直接截圖畫面');
+  b.disabled = false; b.textContent = '產生分享卡';
+});
+let cardFile = null;
+$('#mshare').addEventListener('click', async () => {
+  if(!cardFile) return;
+  try{ await navigator.share({files:[cardFile], text:'我在北極郵局跟聖誕老人許了願！你也來許一個吧：' + GAME_URL}); }
+  catch(e){ if(e && e.name !== 'AbortError') toast('這裡沒辦法直接分享，請長按圖片儲存或按「全螢幕」截圖'); }
+});
+$('#mclose').addEventListener('click', () => { $('#modal').hidden = true; $('#cardBtn').focus(); });
+$('#mfull').addEventListener('click', () => { $('#modal').classList.add('full'); toast('點一下圖片可以離開全螢幕'); });
+$('#cardImg').addEventListener('click', () => { if($('#modal').classList.contains('full')) $('#modal').classList.remove('full'); });
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal'){ $('#modal').classList.remove('full'); $('#modal').hidden = true; } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ $('#modal').classList.remove('full'); $('#modal').hidden = true; } });
+
+/* ---------- result actions ---------- */
+$('#again').addEventListener('click', () => {
+  if(busy) return;
+  $('#result').hidden = true;
+  $('#go').classList.remove('show'); $('#hug').hidden = true;
+  $('#sRun').querySelectorAll('.pop').forEach(n => n.remove());
+  $('#card').classList.remove('fold','shake');
+  $('#wish').value = '';
+  cx.clearRect(0, 0, cv.width, cv.height); drawn = false;
+  $('#doodle').hidden = true; $('#drawT').setAttribute('aria-expanded', 'false'); $('#drawT').textContent = '＋ 加一張塗鴉（會被扛在看板上）';
+  chips(); names(); show(0);
+  $('#stage').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  setTimeout(() => $('#wish').focus({preventScroll:true}), 400);
+});
+$('#copy').addEventListener('click', async () => {
+  const t = '我跟聖誕老人許願「' + st.wish + '」，乖寶寶指數 ' + st.score + '%，稱號「' + st.title + '」。他回我：「' + st.santa + '」' + st.ps + '信從' + st.from.name + '寄出，然後他派了' + st.cour.name + '把' + st.gift + st.emo.join('') + '扛來給我。' + (st.hug ? '我還給了快遞員一個愛的大抱抱！' : '') + '你也來許一個吧！' + GAME_URL;
+  try{ await navigator.clipboard.writeText(t); toast('已複製，快貼給朋友！'); }
+  catch(e){ toast('沒辦法自動複製，請手動選取文字'); }
+});
+
+/* ---------- scenery ---------- */
+const lights = $('.lights'); let lh = '';
+const cols = ['#ffcf5a','#d93a35','#7fd1ae','#8ec5ff'];
+for(let i=0;i<24;i++){ const lx = 20 + i*41.5, ly = 8 + 26*Math.abs(Math.sin((lx/250)*Math.PI)); lh += '<circle cx="' + lx + '" cy="' + (ly+6) + '" r="6" fill="' + cols[i%4] + '"/>'; }
+lights.insertAdjacentHTML('beforeend', lh);
+if(!reduce){
+  let sh = '';
+  for(let i=0;i<46;i++){ const s = 2 + Math.random()*4; sh += '<i class="flake" style="left:' + (Math.random()*100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random()*.5) + ';--dx:' + (Math.random()*80-40) + 'px;animation-duration:' + (7 + Math.random()*9) + 's;animation-delay:-' + (Math.random()*14) + 's"></i>'; }
+  $('#snow').innerHTML = sh;
+}
+}
+</script>
+</body>
+</html>
