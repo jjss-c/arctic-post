@@ -38,7 +38,7 @@
 
 - 圖案、動畫全部用 SVG 和 CSS 畫，沒有任何圖片素材
 - 音效用 Web Audio API 即時合成
-- 分享卡用 Canvas 繪製（1080×1620），手機可以透過系統分享選單直接傳到 LINE、IG 或存進相簿
+- 分享卡用 Canvas 繪製（1080×1620），手機可以透過系統分享選單直接傳到 LINE、IG 或存進相簿，卡片下方印有遊戲網址
 - 唯一的外部資源是 Google Fonts 的「Chiron GoRound TC」圓體字型
 
 ## 怎麼做出來的
@@ -56,6 +56,7 @@
 
 | 版本 | 改了什麼 |
 | --- | --- |
+| v13.5 | 分享卡最下面印上遊戲網址；按分享時順便複製連結（LINE、IG 傳圖片時常會丟掉附帶的文字） |
 | v13.4 | 加上作者 jjss_c 的 logo：分享卡右下角淡淡蓋一個，頁尾顯示版本號 |
 | v13.3 | 搬到 GitHub Pages：加上系統分享按鈕（解決 iPhone 存不了分享卡）、連結預覽圖 |
 | v13.2 | 禮物改成每類隨機抽，新增貸款、股市類願望（共 33 類） |
@@ -67,6 +68,8 @@
 | v6～v9 | 出發地涵蓋七大洲、地圖地標、實際距離計算、台詞全面校對 |
 | v4～v5 | 塗鴉看板、乖寶寶審核、隨機快遞員、選擇出發地 |
 | v1 | 寫信、紙飛機、聖誕老人吐槽、肌肉麋鹿送達 |
+
+完整的開發紀錄（每一版改了什麼、遇到的問題與解法）在 [DEVLOG.md](DEVLOG.md)。
 
 ### 學到的事
 
@@ -117,7 +120,7 @@ The whole game is a single `index.html`:
 
 - All art and animation are drawn with SVG and CSS, with no image files
 - Sound effects are synthesized live with the Web Audio API
-- The share card is drawn on a Canvas (1080×1620); on phones it can go straight to LINE or Instagram, or into the photo album, through the system share sheet
+- The share card is drawn on a Canvas (1080×1620); on phones it can go straight to LINE or Instagram, or into the photo album, through the system share sheet, with the game link printed at the bottom
 - The only outside resource is the "Chiron GoRound TC" font from Google Fonts
 
 ## How it was made (a beginner's diary)
@@ -135,6 +138,7 @@ Every round went like this:
 
 | Version | What changed |
 | --- | --- |
+| v13.5 | The game link is now printed at the bottom of the share card, and sharing also copies the link (LINE and Instagram often drop the text that comes with a shared picture) |
 | v13.4 | Added my jjss_c logo: a faint one on the share card, plus the version number in the footer |
 | v13.3 | Moved to GitHub Pages: system share button (fixes saving the share card on iPhone) and a link preview image |
 | v13.2 | Gifts are now random per category; new mortgage and stock-market wishes (33 categories) |
@@ -146,6 +150,8 @@ Every round went like this:
 | v6–v9 | Starting points on all seven continents, map landmarks, real distances, a full proofread of every line |
 | v4–v5 | Doodle sign, good-kid check, random couriers, choosing where to send from |
 | v1 | Write a letter, paper plane, Santa's roast, buff reindeer delivery |
+
+The full dev log (every version, every problem and how it was fixed) is in [DEVLOG.md](DEVLOG.md), written in Chinese.
 
 ### What I learned
 
