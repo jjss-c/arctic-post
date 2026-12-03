@@ -91,77 +91,77 @@
 
 [中文](#zh) ｜ **English**
 
-Write a letter to Santa, get through the North Pole customs "good kid" check, watch your letter fly across the world map as a paper plane, and finally have a very buff courier carry your wish right to your door.
+Write a letter to Santa. Pass the "good kid" check at the North Pole customs office. Watch your letter fly across the world map as a paper plane. At the end, a very buff (strong, with big muscles) courier carries your wish right to you.
 
-A small Christmas 2026 web game. It runs in any phone or computer browser, with nothing to download and no sign-up.
+This is a small web game for Christmas 2026. You can play it in the browser on your phone or computer. You don't need to download anything or sign up.
 
-> **Note:** the game itself is in Traditional Chinese only. It was made for my friends in Taiwan, and a lot of the jokes only work in Chinese. An English version might come later.
+> **Note:** The game is only in Traditional Chinese. I made it for my friends in Taiwan, and many of the jokes only work in Chinese. Maybe I will make an English version later.
 
 **👉 [Play now](https://jjss-c.github.io/arctic-post/)**
 
 ## How it plays
 
-1. **Write**: write a wish (up to 40 characters), pick where you're sending it from (25 places), sign it, and add a doodle if you like.
-2. **Customs check**: North Pole customs asks you 5 "were you good this year?" questions. Every answer pops up a score, moves a health bar, and gets a comment from the customs officer.
-3. **Flight**: the letter folds into a paper plane and flies to Santa Claus Village in Finland, running into a random event on the way (seagulls, whales, sandstorms…).
-4. **Santa's reply**: Santa writes back based on where you live, your good-kid score and your wish. He roasts you a little, but he's always on your side.
-5. **Delivery**: the courier sprints toward you. Hit "Hug!" at the very last moment to give them a big hug. At the end you can make a share card for your friends.
+1. **Write**: Write a wish (up to 40 characters). Choose the place you send it from (there are 25 places). Sign your name. You can also add a drawing if you want.
+2. **Customs check**: The North Pole customs office asks you 5 questions about whether you were good this year. After each answer, you see your score, and a health bar goes up or down. The customs officer also makes a funny comment.
+3. **Flight**: Your letter turns into a paper plane. It flies to Santa Claus Village in Finland. On the way, something random happens, like seagulls, whales or a sandstorm.
+4. **Santa's reply**: Santa writes back to you. His reply is about where you live, your good-kid score and your wish. He makes fun of you a little, but he is always on your side.
+5. **Delivery**: The courier runs toward you very fast. Press "Hug!" at the last moment to give them a big hug. At the end, you can make a share card for your friends.
 
 ## What's inside
 
-- **25 starting points** on all seven continents, each with its own stamp, map landmark, narration and in-flight events (32 in total)
-- **33 wish categories** and about 370 keywords: money, finding love, exams, gacha luck, the stock market, mortgages… Santa has something to say about all of them
-- **The good-kid check**: 25 questions, 125 answers, 8 titles. Score 100% and a secret courier delivers in person; score 0% and you still get a special gift
-- **5 couriers**: a buff reindeer, kangaroo, snowman, elf, and one hidden character. Everyone you hug goes into your hug collection
-- 7 Easter eggs hidden in the suggested wishes (the ones marked ✦)
+- **25 starting places** on all seven continents. Each place has its own stamp, a landmark on the map, its own story lines and events during the flight (32 events in total).
+- **33 types of wishes** and about 370 keywords: money, finding love, exams, gacha luck (luck in games where you get random prizes), the stock market, home loans… Santa has something to say about all of them.
+- **The good-kid check**: 25 questions, 125 answers and 8 titles. If you get 100%, a secret courier brings your wish in person. If you get 0%, you still get a special gift.
+- **5 couriers**: a buff reindeer, a kangaroo, a snowman, an elf and one hidden character. Every courier you hug goes into your hug collection.
+- 7 Easter eggs (hidden surprises) in the suggested wishes. They are the ones marked ✦.
 
 ## Tech
 
-The whole game is a single `index.html`:
+The whole game is one file: `index.html`.
 
-- All art and animation are drawn with SVG and CSS, with no image files
-- Sound effects are synthesized live with the Web Audio API
-- The share card is drawn on a Canvas (1080×1620); on phones it can go straight to LINE or Instagram, or into the photo album, through the system share sheet, with the game link printed at the bottom; you can also share just the game link
-- The only outside resource is the "Chiron GoRound TC" font from Google Fonts
+- All pictures and animations are drawn with SVG and CSS. There are no image files.
+- Sound effects are made by code in real time with the Web Audio API.
+- The share card is drawn on a Canvas (1080×1620). On a phone, you can use the phone's share menu to send it to LINE or Instagram, or save it to your photos. The game link is printed at the bottom of the card. You can also share only the game link.
+- The only thing from outside the file is the "Chiron GoRound TC" font from Google Fonts.
 
 ## How it was made (a beginner's diary)
 
-This is a **vibe coding** project. I don't write code. It started from an idea I saw on Instagram, and I built it with Claude by just talking, one round at a time. The first version was done on the night of December 1, 2026, and it went through 13 versions in two days while friends played along.
+This is a **vibe coding** project. I don't write code. The idea came from a post I saw on Instagram. I made the game with Claude just by chatting, one round at a time. I finished the first version on the night of December 1, 2026. Over the next two days, I made 13 versions, and my friends played along.
 
 Every round went like this:
 
-1. Share an idea, or describe what I see and what feels off (like "the road sign gets cut off on my phone")
-2. Claude changes the code
-3. An automated player runs 10 rounds with random places, wishes, names and answers, and checks on screens from 360 to 1440 pixels wide that no text spills out of its box
-4. Put it online for friends, collect feedback, back to step 1
+1. I share an idea, or I say what I see and what looks wrong (for example, "the road sign gets cut off on my phone").
+2. Claude changes the code.
+3. A test program plays the game 10 times with random places, wishes, names and answers. It also checks screens from 360 to 1440 pixels wide. It makes sure no text goes outside its box.
+4. I put it online for my friends and listen to what they say. Then I go back to step 1.
 
 ### Version highlights
 
 | Version | What changed |
 | --- | --- |
-| v13.6 | The share dialog now has two clear buttons: "Share picture" and "Share game link" |
-| v13.5 | The game link is now printed at the bottom of the share card, and sharing also copies the link (LINE and Instagram often drop the text that comes with a shared picture) |
-| v13.4 | Added my jjss_c logo: a faint one on the share card, plus the version number in the footer |
-| v13.3 | Moved to GitHub Pages: system share button (fixes saving the share card on iPhone) and a link preview image |
-| v13.2 | Gifts are now random per category; new mortgage and stock-market wishes (33 categories) |
-| v13.1 | Keywords expanded to about 350; "promotion" is no longer read as "I don't want to work" |
-| v13 | Live scoring with customs comments, 8 titles, the hidden courier, the hug button and hug collection |
-| v12 | Customs check overhaul: 25-question pool, kept the minus-point answers, a "pardoned" stamp for low scores |
-| v11 | 25 starting points; Santa's reply gets a warm P.S. |
-| v10 | Share card redesign: airmail envelope, Christmas lights, snowy village and a distance signpost |
-| v6–v9 | Starting points on all seven continents, map landmarks, real distances, a full proofread of every line |
-| v4–v5 | Doodle sign, good-kid check, random couriers, choosing where to send from |
-| v1 | Write a letter, paper plane, Santa's roast, buff reindeer delivery |
+| v13.6 | The share window now has two clear buttons: "Share picture" and "Share game link" |
+| v13.5 | The game link is now printed at the bottom of the share card (LINE and Instagram often lose the text sent with a picture) |
+| v13.4 | Added my jjss_c logo: a light one on the share card, and the version number at the bottom of the page |
+| v13.3 | Moved to GitHub Pages. Added a share button (now you can save the share card on iPhone) and a picture for link previews |
+| v13.2 | Gifts are now random for each wish type. New wish types: home loans and the stock market (33 types in total) |
+| v13.1 | About 350 keywords now. "Getting promoted" is no longer read as "I don't want to work" |
+| v13 | Live scores with customs comments, 8 titles, the hidden courier, the hug button and the hug collection |
+| v12 | Big changes to the customs check: 25 questions to pick from, some answers still take away points, and low scores get a "pardoned" (forgiven) stamp |
+| v11 | 25 starting places. Santa's reply now ends with a warm P.S. |
+| v10 | New share card design: airmail letter, Christmas lights, a snowy village and a distance sign |
+| v6–v9 | Starting places on all seven continents, map landmarks, real distances, and I checked every line of text again |
+| v4–v5 | Drawing sign, good-kid check, random couriers, choosing where you send from |
+| v1 | Write a letter, paper plane, Santa's funny comments, buff reindeer delivery |
 
-The full dev log (every version, every problem and how it was fixed) is in [DEVLOG.md](DEVLOG.md), written in Chinese.
+The full dev log is in [DEVLOG.md](DEVLOG.md). It is in Chinese. It lists every version, every problem and how I fixed it.
 
 ### What I learned
 
-- Making a tiny version you can play from start to finish, then adding to it round by round, is faster than planning everything up front.
-- You can fix things precisely without knowing code: describing what you see and what feels wrong is enough.
-- Friends playing it found more problems than any plan: the iPhone share card, the cropped phone screen, lines that didn't match the wish. I only found them by actually playing.
-- The more content you add, the more you need to check it all together: after adding 25 places and 30-plus wish categories, I had to go back and make sure every combination still made sense.
+- First, make a tiny version you can play from start to end. Then add more, one round at a time. This is faster than planning everything at the start.
+- You can fix things well without knowing code. Just say what you see and what feels wrong. That is enough.
+- My friends found more problems than any plan did. The share card could not be saved on iPhone, the phone screen was cut off, and some lines did not match the wish. I only found these problems by really playing.
+- The more you add, the more you need to check everything together. I added 25 places and more than 30 wish types. Then I had to go back and check that every mix still made sense.
 
 ## Copyright
 
-© 2026 jjss-c. The source code is public to read and look at, but it has no open-source license. Please contact me before using or adapting it.
+© 2026 jjss-c. Anyone can read the source code, but it has no open-source license. Please ask me before you use it or change it.
