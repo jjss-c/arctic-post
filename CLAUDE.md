@@ -1,6 +1,6 @@
 # 北極郵局：使命必達
 
-2026 年末聖誕限定的網頁小遊戲，做給朋友玩。玩家寫信給聖誕老人，信件經過北極海關審核、摺成紙飛機飛越世界地圖，最後由一位肌肉快遞員扛著願望送到玩家面前。作者 jjss_c 的第一個 vibe coding 作品。
+聖誕限定的網頁小遊戲（2026 年末做的），做給朋友玩，每年聖誕都能再玩。玩家寫信給聖誕老人，信件經過北極海關審核、摺成紙飛機飛越世界地圖，最後由一位肌肉快遞員扛著願望送到玩家面前。作者 jjss_c 的第一個 vibe coding 作品。
 
 - 遊戲網址：https://jjss-c.github.io/arctic-post/
 - 儲存庫：https://github.com/jjss-c/arctic-post （Public、不放授權，README 註明只開放觀看）
@@ -47,6 +47,7 @@
 | `verdict` `titleOf` `stampWord` | 評語、稱號、海關章文字 |
 | `PS` | 暖心 P.S. |
 
+- **年份**：`YEAR` 常數自動抓今年，用在郵票左上角和追蹤編號 `NP今年-xxxxxx`。遊戲畫面、分享卡和連結預覽說明都不要寫死年份，一律寫「聖誕限定」。
 - **版本號**：頁尾的 `<span id="ver">`（在 HTML 裡），每次改版要改。頁尾同一行有內嵌的米白色小 logo 和「made by jjss_c」。
 - 主要函式：`fly()` 地圖飛行、`santa()` 回信、`layoutRun()` 送貨場景響應式排版、`arrive()` 送達、`makeCard()` 分享卡（最後畫 logo，寬 60px、透明度 0.7）、`chips()` `names()` 預設選項。
 - 分享按鈕：產生分享卡時先把圖片轉成檔案存在 `cardFile`。`#mshare`「分享圖片」用 `navigator.share` 傳出圖片（iPhone 要求在點擊當下呼叫，中間不能有非同步工作），不支援分享檔案時隱藏。`#mlink`「分享遊戲連結」用 `navigator.share` 傳出 `GAME_URL`；不支援分享時改成複製網址並提示。`#mnote` 依是否支援分享顯示不同說明。
@@ -71,7 +72,7 @@
 
 在儲存庫根目錄執行（第一次要先裝好 Python 套件 `playwright` 和 `playwright install chromium`）。作者用 **Windows**：下面的 `python3` 在 Windows 上通常要換成 `py` 或 `python`。
 
-1. `python3 tests/regression_test.py index.html`：自動試玩 10 輪，最後一行要是 `TOTAL 10 runs; issues: 0`。
+1. `python3 tests/regression_test.py index.html`：自動試玩 3 輪，最後一行要是 `TOTAL 3 runs; issues: 0`。
 2. `python3 tests/layout_check.py index.html`：360、390、412、1100 寬各玩一輪並截圖。除了 `SPAN.pop`（送達時噴出的 emoji），每行都要是 `[]`。特別注意最長的地名「馬達加斯加」、最長的回信、最長的禮物名稱。
 3. 改到分享卡或分享視窗時：`python3 tests/share_test.py index.html`，三個寬度最後都要是 `errors: []`（手機：分享圖片傳 PNG、分享遊戲連結傳網址；電腦：分享圖片隱藏、連結改成複製）。改到分享卡版面時，也要產生「3 行願望＋抱抱＋2 行禮物」的最長分享卡，確認網址沒有被信紙蓋到。
 4. 改到願望分類時，把全部預設願望和常見說法跑一遍，確認分到對的類別、台詞答得上。

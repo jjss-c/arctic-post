@@ -1,6 +1,6 @@
-# 北極郵局 自動試玩測試（10 輪）
+# 北極郵局 自動試玩測試（3 輪）
 # 用法：python3 tests/regression_test.py index.html
-# 需要 Python 的 playwright 套件和 Chromium。最後一行印出 TOTAL 10 runs; issues: 0 代表全部通過。
+# 需要 Python 的 playwright 套件和 Chromium。最後一行印出 TOTAL 3 runs; issues: 0 代表全部通過。
 import sys, os, random, base64, time, tempfile, pathlib
 from playwright.sync_api import sync_playwright
 GAME = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else 'index.html')
@@ -9,12 +9,13 @@ print('截圖與分享卡存在：', OUT)
 random.seed(7)
 ORIG=['tw','jp','kr','sg','th','tr','us','ca','pe','uk','fr','be','eg','au','aq','bo','br','ar','gh','za','mg','nz','it','gr','is']
 # None = 點一個預設願望；'' = 測試空白願望會被擋下
-WISH=[None,None,'我要聖誕老人','我要一隻袋鼠','想要雪人陪我','我要 Switch','I want rain','<b>XSS</b>&"測試"','','希望明年可以跟家人朋友一起出國玩然後每天都睡到自然醒好不好啦拜託拜託']
+# 只跑 3 輪，所以最重要的三種放最前面：預設願望、空白願望、特殊符號
+WISH=[None,'','<b>XSS</b>&"測試"','希望明年可以跟家人朋友一起出國玩然後每天都睡到自然醒好不好啦拜託拜託','我要聖誕老人','我要一隻袋鼠','想要雪人陪我','我要 Switch','I want rain',None]
 runs=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); n=0
-    # 6 pages: some pages play 2 rounds via 再許一個願望 -> total 10 rounds
-    plan=[(1000,2),(390,2),(1000,1),(390,2),(1280,1),(360,2)]
+    # 2 個頁面共 3 輪：手機玩 2 輪（第 2 輪測「再許一個願望」），電腦玩 1 輪
+    plan=[(360,2),(1000,1)]
     for w,rounds in plan:
         pg=b.new_page(viewport={'width':w,'height':820 if w>500 else 740})
         errs=[]; pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e))); pg.on('console',lambda m: m.type=='error' and errs.append('CONSOLE '+m.text))

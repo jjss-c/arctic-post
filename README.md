@@ -6,7 +6,7 @@
 
 寫信給聖誕老人，通過北極海關的乖寶寶審核，讓紙飛機飛越世界地圖，最後由一位肌肉快遞員把你的願望扛到面前。
 
-2026 年末聖誕限定的網頁小遊戲，用手機或電腦的瀏覽器打開就能玩，不用下載、不用註冊。
+聖誕限定的網頁小遊戲，每年聖誕都能再玩。用手機或電腦的瀏覽器打開就能玩，不用下載、不用註冊。
 
 **👉 [立即試玩](https://jjss-c.github.io/arctic-post/)**
 
@@ -56,6 +56,7 @@
 
 | 版本 | 改了什麼 |
 | --- | --- |
+| v13.7 | 拿掉「2026」，每年聖誕都能再玩；世界地圖空白處加上淡淡的裝飾小圖示（帆船、鯨魚尾巴、冰山、仙人掌） |
 | v13.6 | 分享卡視窗改成兩顆按鈕：「分享圖片」和「分享遊戲連結」，玩家一看就知道要傳什麼 |
 | v13.5 | 分享卡最下面印上遊戲網址；按分享時順便複製連結（LINE、IG 傳圖片時常會丟掉附帶的文字） |
 | v13.4 | 加上作者 jjss_c 的 logo：分享卡右下角淡淡蓋一個，頁尾顯示版本號 |
@@ -93,7 +94,7 @@
 
 Write a letter to Santa. Pass the "good kid" check at the North Pole customs office. Watch your letter fly across the world map as a paper plane. At the end, a very buff (strong, with big muscles) courier carries your wish right to you.
 
-This is a small web game for Christmas 2026. You can play it in the browser on your phone or computer. You don't need to download anything or sign up.
+This is a small web game for Christmas. You can come back and play it every year. Just open it in the browser on your phone or computer. You don't need to download anything or sign up.
 
 > **Note:** The game is only in Traditional Chinese. I made it for my friends in Taiwan, and many of the jokes only work in Chinese. Maybe I will make an English version later.
 
@@ -139,6 +140,7 @@ Every round went like this:
 
 | Version | What changed |
 | --- | --- |
+| v13.7 | Took out "2026", so you can play again every Christmas. Added a few light decorations to the empty parts of the world map (sailboats, a whale tail, icebergs and a cactus) |
 | v13.6 | The share window now has two clear buttons: "Share picture" and "Share game link" |
 | v13.5 | The game link is now printed at the bottom of the share card (LINE and Instagram often lose the text sent with a picture) |
 | v13.4 | Added my jjss_c logo: a light one on the share card, and the version number at the bottom of the page |
