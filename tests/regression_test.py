@@ -72,7 +72,7 @@ with sync_playwright() as p:
             src=pg.get_attribute('#cardImg','src') or ''
             if not src.startswith('data:image/png') or len(src)<50000: issues.append('card small/missing')
             open(f'{OUT}/run{n}_card.png','wb').write(base64.b64decode(src.split(',')[1]))
-            pg.click('#mclose'); pg.click('#copy'); pg.wait_for_timeout(200)
+            pg.click('#mclose'); pg.wait_for_timeout(200)
             pg.screenshot(path=f'{OUT}/run{n}.png')
             rec['issues']=issues+errs; errs.clear(); runs.append(rec)
             print(rec);

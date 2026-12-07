@@ -4,7 +4,7 @@
 #   - 手機：「分享圖片」有出現，分享出去的是 1 張 PNG；「分享遊戲連結」分享出去的是遊戲網址（不含圖片）；
 #           分享失敗時會有提示；按「分享圖片」不會偷偷改剪貼簿
 #   - 電腦：「分享圖片」隱藏；「分享遊戲連結」改成複製網址並提示
-#   - 視窗裡的按鈕都在畫面內、文字沒有超出按鈕；「複製文字」結尾有遊戲網址；沒有程式錯誤
+#   - 視窗裡的按鈕都在畫面內、文字沒有超出按鈕；送達頁只剩「產生分享卡」「再許一個願望」兩顆按鈕；沒有程式錯誤
 # 每個寬度最後一行是 errors: [] 代表通過。分享卡視窗截圖存在系統暫存資料夾的 xmas_test/modal_寬度.png
 import os, sys, tempfile, pathlib
 from playwright.sync_api import sync_playwright
@@ -56,8 +56,9 @@ with sync_playwright() as p:
             pg.click('#mlink'); pg.wait_for_timeout(300)
             clip = pg.evaluate('navigator.clipboard.readText()'); print('  link copied:', clip, '| toast:', pg.text_content('#toast'))
             if clip != URL: errs.append('link not copied on desktop')
-        pg.click('#mclose'); pg.click('#copy'); pg.wait_for_timeout(300)
-        if not pg.evaluate('navigator.clipboard.readText()').endswith(URL): errs.append('copy text missing url')
+        pg.click('#mclose'); pg.wait_for_timeout(300)
+        rb = pg.evaluate("[...document.querySelectorAll('#result .btn')].map(b=>b.textContent)")
+        if rb != ['產生分享卡', '再許一個願望']: errs.append('result buttons ' + str(rb))
         print('  errors:', errs); ctx.close()
     pg = b.new_page(); pg.goto(pathlib.Path(G).as_uri())
     print('og tags:', pg.evaluate("[...document.querySelectorAll('meta[property^=og],meta[name^=twitter]')].length"))
